@@ -191,7 +191,7 @@
           "flag": true,
           "available": true
         },
-        "VIX \u226525": {
+        "VIX ≥25": {
           "flag": false,
           "available": true
         },
@@ -855,7 +855,7 @@
           "flag": true,
           "available": true
         },
-        "VIX \u226525": {
+        "VIX ≥25": {
           "flag": false,
           "available": true
         },
@@ -1418,12 +1418,24 @@
     "No options dealer gamma or IV skew is included."
   ],
   "credit_regime": {
-    "status": "unavailable",
-    "source": "https://fred.stlouisfed.org/graph/?g=1&id=BAMLH0A0HYM2",
+    "status": "available",
+    "source": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2",
     "series": "BAMLH0A0HYM2",
     "units": "percentage points",
     "experimental": true,
-    "publication_policy": "Exclude same-day observations; historical vintages not available."
+    "publication_policy": "Exclude same-day observations; historical vintages not available.",
+    "observation_date": "2026-11-26",
+    "oas_pct": 3.77,
+    "age_calendar_days": 1,
+    "change_20_observations_bps": 51.00000000000002,
+    "state": "Widening",
+    "monthly_rule": {
+      "month": "2026-10",
+      "oas_pct": 3.44,
+      "six_month_peak_pct": 3.44,
+      "compression_pp": 0.0,
+      "defensive_watch": false
+    }
   },
   "comprehensive_checklist": {
     "version": "november-checklist-v3-resilient",
@@ -1654,45 +1666,45 @@
           {
             "group": "Credit",
             "name": "HY OAS 20-observation change",
-            "value": null,
+            "value": 51.0,
             "unit": "bp",
             "rule": "Widening stress; tightening support",
-            "status": "UNAVAILABLE",
-            "source": "FRED BAMLH0A0HYM2",
-            "as_of": null,
+            "status": "STRESS",
+            "source": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2",
+            "as_of": "2026-11-26",
             "data_kind": "DIRECT"
           },
           {
             "group": "Credit",
             "name": "HY OAS level",
-            "value": null,
+            "value": 3.77,
             "unit": "%",
             "rule": "Context; widening and percentile matter more than a fixed threshold",
-            "status": "UNAVAILABLE",
-            "source": "FRED BAMLH0A0HYM2",
-            "as_of": null,
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2",
+            "as_of": "2026-11-26",
             "data_kind": "DIRECT"
           },
           {
             "group": "Credit",
             "name": "IG OAS level",
-            "value": null,
+            "value": 0.99,
             "unit": "%",
             "rule": "Direct investment-grade option-adjusted spread",
-            "status": "UNAVAILABLE",
-            "source": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-            "as_of": null,
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/BAMLC0A0CM",
+            "as_of": "2026-11-26",
             "data_kind": "DIRECT"
           },
           {
             "group": "Credit",
             "name": "IG OAS 20-observation change",
-            "value": null,
+            "value": 10.0,
             "unit": "bp",
             "rule": "Widening stress; tightening support",
-            "status": "UNAVAILABLE",
-            "source": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-            "as_of": null,
+            "status": "STRESS",
+            "source": "https://fred.stlouisfed.org/data/BAMLC0A0CM",
+            "as_of": "2026-11-26",
             "data_kind": "DIRECT"
           },
           {
@@ -1785,7 +1797,7 @@
           },
           {
             "group": "Macro",
-            "name": "10Y\u20132Y curve",
+            "name": "10Y–2Y curve",
             "value": 0.24,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
@@ -1796,7 +1808,7 @@
           },
           {
             "group": "Macro",
-            "name": "10Y\u20132Y curve 5-observation change",
+            "name": "10Y–2Y curve 5-observation change",
             "value": -3.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
@@ -2026,36 +2038,6 @@
             "data_kind": "MARKET"
           },
           {
-            "group": "Credit",
-            "name": "High-yield credit proxy: HYG/SHY 20d return",
-            "value": -1.0933,
-            "unit": "%",
-            "rule": "Not an OAS level or change; duration and liquidity also affect prices",
-            "status": "STRESS",
-            "source": "Yahoo Finance HYG/SHY",
-            "as_of": "2026-11-27",
-            "data_kind": "PROXY",
-            "replaces": [
-              "HY OAS 20-observation change",
-              "HY OAS level"
-            ]
-          },
-          {
-            "group": "Credit",
-            "name": "Investment-grade credit proxy: LQD/IEF 20d return",
-            "value": -0.6129,
-            "unit": "%",
-            "rule": "Duration mismatch; not a measured spread",
-            "status": "STRESS",
-            "source": "Yahoo Finance LQD/IEF",
-            "as_of": "2026-11-27",
-            "data_kind": "PROXY",
-            "replaces": [
-              "IG OAS level",
-              "IG OAS 20-observation change"
-            ]
-          },
-          {
             "group": "Fundamentals",
             "name": "AI infrastructure sentiment: SOXX/QQQ",
             "value": -13.9905,
@@ -2175,10 +2157,131 @@
             "source": "Model: L*(L-1)*AUM*index return",
             "as_of": "2026-11-27",
             "data_kind": "MODEL"
+          },
+          {
+            "group": "Macro",
+            "name": "CPI year-on-year",
+            "value": 3.7173,
+            "unit": "%",
+            "rule": "Conservatively lagged release; not a consensus surprise",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/CPIAUCSL",
+            "as_of": "2026-09-01",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "Core PCE year-on-year",
+            "value": 3.2611,
+            "unit": "%",
+            "rule": "Conservatively lagged release; not a consensus surprise",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/PCEPILFE",
+            "as_of": "2026-10-01",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "Unemployment rate",
+            "value": 4.1,
+            "unit": "%",
+            "rule": "Conservatively lagged release; not a consensus surprise",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/UNRATE",
+            "as_of": "2026-10-01",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "10Y breakeven inflation",
+            "value": 2.12,
+            "unit": "%",
+            "rule": "Conservatively lagged release; not a consensus surprise",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/T10YIE",
+            "as_of": "2026-11-25",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "Initial claims 4-week average",
+            "value": 195250.0,
+            "unit": "claims",
+            "rule": "Published four-week moving average",
+            "status": "WATCH",
+            "source": "U.S. DOL, weekly UI claims release dated 12 Nov 2026 (https://www.dol.gov/ui/data.pdf)",
+            "as_of": "2026-11-07",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Systematic flows",
+            "name": "Leveraged money net futures position",
+            "value": -234978.0,
+            "unit": "contracts",
+            "rule": "Published CFTC futures-only longs minus shorts for the corresponding E-mini contract. Conservative one-week reporting lag.",
+            "status": "WATCH",
+            "source": "CFTC TFF futures only via https://globalmacro.expert/equities/positioning/",
+            "as_of": "2026-11-17",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Fundamentals",
+            "name": "S&P 500 forward 12-month P/E",
+            "value": 17.1,
+            "unit": "x",
+            "rule": "Index-level consensus P/E. Broad-market valuation context for QQQ.",
+            "status": "WATCH",
+            "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+            "as_of": "2026-11-20",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Fundamentals",
+            "name": "S&P 500 positive EPS guidance share",
+            "value": 56.0976,
+            "unit": "%",
+            "rule": "Positive issuers divided by positive plus negative issuers for the report quarter; measures issuer guidance breadth.",
+            "status": "WATCH",
+            "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+            "as_of": "2026-11-20",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "US economic policy uncertainty index",
+            "value": 269.1,
+            "unit": "index points",
+            "rule": "News-based policy uncertainty; contextual evidence for headline risk.",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/series/USEPUINDXD",
+            "as_of": "2026-11-25",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Fundamentals",
+            "name": "Microsoft quarterly cash capex",
+            "value": 39.367,
+            "unit": "USD bn",
+            "rule": "Reported company-wide cash purchases of property and equipment. Includes non-AI investment and excludes finance leases.",
+            "status": "WATCH",
+            "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+            "as_of": "2026-09-30",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Options / liquidity",
+            "name": "Cboe SKEW index",
+            "value": 142.06,
+            "unit": "index points",
+            "rule": "S&P 500 option-implied tail pricing; market-wide context for QQQ.",
+            "status": "WATCH",
+            "source": "Cboe via https://ycharts.com/indices/%5ECBSKEW/level",
+            "as_of": "2026-11-25",
+            "data_kind": "DIRECT"
           }
         ],
-        "coverage": 93,
-        "direct_coverage": 93,
+        "coverage": 100,
+        "direct_coverage": 100,
         "effective_coverage": 100
       },
       "QQQ": {
@@ -2406,45 +2509,45 @@
           {
             "group": "Credit",
             "name": "HY OAS 20-observation change",
-            "value": null,
+            "value": 51.0,
             "unit": "bp",
             "rule": "Widening stress; tightening support",
-            "status": "UNAVAILABLE",
-            "source": "FRED BAMLH0A0HYM2",
-            "as_of": null,
+            "status": "STRESS",
+            "source": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2",
+            "as_of": "2026-11-26",
             "data_kind": "DIRECT"
           },
           {
             "group": "Credit",
             "name": "HY OAS level",
-            "value": null,
+            "value": 3.77,
             "unit": "%",
             "rule": "Context; widening and percentile matter more than a fixed threshold",
-            "status": "UNAVAILABLE",
-            "source": "FRED BAMLH0A0HYM2",
-            "as_of": null,
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2",
+            "as_of": "2026-11-26",
             "data_kind": "DIRECT"
           },
           {
             "group": "Credit",
             "name": "IG OAS level",
-            "value": null,
+            "value": 0.99,
             "unit": "%",
             "rule": "Direct investment-grade option-adjusted spread",
-            "status": "UNAVAILABLE",
-            "source": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-            "as_of": null,
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/BAMLC0A0CM",
+            "as_of": "2026-11-26",
             "data_kind": "DIRECT"
           },
           {
             "group": "Credit",
             "name": "IG OAS 20-observation change",
-            "value": null,
+            "value": 10.0,
             "unit": "bp",
             "rule": "Widening stress; tightening support",
-            "status": "UNAVAILABLE",
-            "source": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-            "as_of": null,
+            "status": "STRESS",
+            "source": "https://fred.stlouisfed.org/data/BAMLC0A0CM",
+            "as_of": "2026-11-26",
             "data_kind": "DIRECT"
           },
           {
@@ -2537,7 +2640,7 @@
           },
           {
             "group": "Macro",
-            "name": "10Y\u20132Y curve",
+            "name": "10Y–2Y curve",
             "value": 0.24,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
@@ -2548,7 +2651,7 @@
           },
           {
             "group": "Macro",
-            "name": "10Y\u20132Y curve 5-observation change",
+            "name": "10Y–2Y curve 5-observation change",
             "value": -3.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
@@ -2778,36 +2881,6 @@
             "data_kind": "MARKET"
           },
           {
-            "group": "Credit",
-            "name": "High-yield credit proxy: HYG/SHY 20d return",
-            "value": -1.0933,
-            "unit": "%",
-            "rule": "Not an OAS level or change; duration and liquidity also affect prices",
-            "status": "STRESS",
-            "source": "Yahoo Finance HYG/SHY",
-            "as_of": "2026-11-27",
-            "data_kind": "PROXY",
-            "replaces": [
-              "HY OAS 20-observation change",
-              "HY OAS level"
-            ]
-          },
-          {
-            "group": "Credit",
-            "name": "Investment-grade credit proxy: LQD/IEF 20d return",
-            "value": -0.6129,
-            "unit": "%",
-            "rule": "Duration mismatch; not a measured spread",
-            "status": "STRESS",
-            "source": "Yahoo Finance LQD/IEF",
-            "as_of": "2026-11-27",
-            "data_kind": "PROXY",
-            "replaces": [
-              "IG OAS level",
-              "IG OAS 20-observation change"
-            ]
-          },
-          {
             "group": "Fundamentals",
             "name": "AI infrastructure sentiment: SOXX/QQQ",
             "value": -13.9905,
@@ -2927,10 +3000,131 @@
             "source": "Model: L*(L-1)*AUM*index return",
             "as_of": "2026-11-27",
             "data_kind": "MODEL"
+          },
+          {
+            "group": "Macro",
+            "name": "CPI year-on-year",
+            "value": 3.7173,
+            "unit": "%",
+            "rule": "Conservatively lagged release; not a consensus surprise",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/CPIAUCSL",
+            "as_of": "2026-09-01",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "Core PCE year-on-year",
+            "value": 3.2611,
+            "unit": "%",
+            "rule": "Conservatively lagged release; not a consensus surprise",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/PCEPILFE",
+            "as_of": "2026-10-01",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "Unemployment rate",
+            "value": 4.1,
+            "unit": "%",
+            "rule": "Conservatively lagged release; not a consensus surprise",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/UNRATE",
+            "as_of": "2026-10-01",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "10Y breakeven inflation",
+            "value": 2.12,
+            "unit": "%",
+            "rule": "Conservatively lagged release; not a consensus surprise",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/data/T10YIE",
+            "as_of": "2026-11-25",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "Initial claims 4-week average",
+            "value": 195250.0,
+            "unit": "claims",
+            "rule": "Published four-week moving average",
+            "status": "WATCH",
+            "source": "U.S. DOL, weekly UI claims release dated 12 Nov 2026 (https://www.dol.gov/ui/data.pdf)",
+            "as_of": "2026-11-07",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Systematic flows",
+            "name": "Leveraged money net futures position",
+            "value": -10928.0,
+            "unit": "contracts",
+            "rule": "Published CFTC futures-only longs minus shorts for the corresponding E-mini contract. Conservative one-week reporting lag.",
+            "status": "WATCH",
+            "source": "CFTC TFF futures only via https://globalmacro.expert/equities/positioning/",
+            "as_of": "2026-11-17",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Fundamentals",
+            "name": "S&P 500 forward 12-month P/E",
+            "value": 17.1,
+            "unit": "x",
+            "rule": "Index-level consensus P/E. Broad-market valuation context for QQQ.",
+            "status": "WATCH",
+            "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+            "as_of": "2026-11-20",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Fundamentals",
+            "name": "S&P 500 positive EPS guidance share",
+            "value": 56.0976,
+            "unit": "%",
+            "rule": "Positive issuers divided by positive plus negative issuers for the report quarter; measures issuer guidance breadth.",
+            "status": "WATCH",
+            "source": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf",
+            "as_of": "2026-11-20",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Macro",
+            "name": "US economic policy uncertainty index",
+            "value": 269.1,
+            "unit": "index points",
+            "rule": "News-based policy uncertainty; contextual evidence for headline risk.",
+            "status": "WATCH",
+            "source": "https://fred.stlouisfed.org/series/USEPUINDXD",
+            "as_of": "2026-11-25",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Fundamentals",
+            "name": "Microsoft quarterly cash capex",
+            "value": 39.367,
+            "unit": "USD bn",
+            "rule": "Reported company-wide cash purchases of property and equipment. Includes non-AI investment and excludes finance leases.",
+            "status": "WATCH",
+            "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+            "as_of": "2026-09-30",
+            "data_kind": "DIRECT"
+          },
+          {
+            "group": "Options / liquidity",
+            "name": "Cboe SKEW index",
+            "value": 142.06,
+            "unit": "index points",
+            "rule": "S&P 500 option-implied tail pricing; market-wide context for QQQ.",
+            "status": "WATCH",
+            "source": "Cboe via https://ycharts.com/indices/%5ECBSKEW/level",
+            "as_of": "2026-11-25",
+            "data_kind": "DIRECT"
           }
         ],
-        "coverage": 93,
-        "direct_coverage": 93,
+        "coverage": 100,
+        "direct_coverage": 100,
         "effective_coverage": 100
       }
     },
@@ -2940,113 +3134,242 @@
         "name": "Forward EPS revisions / earnings breadth",
         "rule": "FactSet Earnings Insight; positive revisions vs price drawdown",
         "source": "https://insight.factset.com/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "S&P 500 positive EPS guidance share",
+          "Cyclical earnings sentiment: XLY/XLP"
+        ],
+        "evidence_by_etf": {
+          "SPY": "S&P 500 positive EPS guidance share",
+          "QQQ": "S&P 500 positive EPS guidance share"
+        }
       },
       {
         "group": "Fundamentals",
         "name": "Forward P/E and earnings yield less 10Y",
         "rule": "Index provider / FactSet; compare to own history, not a full equity risk premium",
         "source": "https://insight.factset.com/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "S&P 500 forward 12-month P/E",
+          "Growth vs value sentiment: VUG/VTV",
+          "10Y Treasury"
+        ],
+        "evidence_by_etf": {
+          "SPY": "S&P 500 forward 12-month P/E",
+          "QQQ": "S&P 500 forward 12-month P/E"
+        }
       },
       {
         "group": "Fundamentals",
         "name": "AI monetisation, capex and funding",
         "rule": "Verify AI lab revenue, hyperscaler capex, GPU prices, cash flow and credit; SALP forecasts are narrative, not facts",
         "source": "https://www.sec.gov/edgar/search/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "Microsoft quarterly cash capex",
+          "AI infrastructure sentiment: SOXX/QQQ"
+        ],
+        "evidence_by_etf": {
+          "SPY": "Microsoft quarterly cash capex",
+          "QQQ": "Microsoft quarterly cash capex"
+        }
       },
       {
         "group": "Fundamentals",
         "name": "AI borrower credit / concentration",
         "rule": "Issuer bond spreads, liquidity, covenants, customer concentration and debt maturities",
         "source": "https://www.finra.org/finra-data/fixed-income",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "HY OAS 20-observation change",
+          "High-yield credit proxy: HYG/SHY 20d return"
+        ],
+        "evidence_by_etf": {
+          "SPY": "HY OAS 20-observation change",
+          "QQQ": "HY OAS 20-observation change"
+        }
       },
       {
         "group": "Macro",
         "name": "CPI, core PCE, payrolls and surprise",
         "rule": "Actual vs contemporaneous consensus; check inflation and growth direction jointly",
         "source": "https://www.bls.gov/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "Core PCE year-on-year",
+          "CPI year-on-year",
+          "Inflation-sensitive proxy: TIP/IEF"
+        ],
+        "evidence_by_etf": {
+          "SPY": "Core PCE year-on-year",
+          "QQQ": "Core PCE year-on-year"
+        }
       },
       {
         "group": "Macro",
         "name": "Truflation / high-frequency inflation nowcast",
         "rule": "Supplementary measure; compare methodology and direction with official CPI/PCE",
         "source": "https://truflation.com/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "10Y breakeven inflation",
+          "Inflation-sensitive proxy: TIP/IEF"
+        ],
+        "evidence_by_etf": {
+          "SPY": "10Y breakeven inflation",
+          "QQQ": "10Y breakeven inflation"
+        }
       },
       {
         "group": "Macro",
         "name": "Initial jobless claims and labour trend",
         "rule": "Weekly releases; compare four-week average and surprises",
         "source": "https://www.dol.gov/agencies/eta/ui-claims",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "Initial claims 4-week average",
+          "Unemployment rate"
+        ],
+        "evidence_by_etf": {
+          "SPY": "Initial claims 4-week average",
+          "QQQ": "Initial claims 4-week average"
+        }
       },
       {
         "group": "Macro",
         "name": "Fed policy and rate expectations",
         "rule": "Fed funds futures, 2Y/5Y/10Y yields, real yield and curve; separate inflation from growth shocks",
         "source": "https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "2Y Treasury 5-observation change",
+          "Short-rate proxy: SHY 5d return"
+        ],
+        "evidence_by_etf": {
+          "SPY": "2Y Treasury 5-observation change",
+          "QQQ": "2Y Treasury 5-observation change"
+        }
       },
       {
         "group": "Macro",
         "name": "Tariffs / regulatory and geopolitical shock",
         "rule": "Verify announcement, effective date and earnings exposure; do not score unverified headlines",
         "source": "https://www.federalreserve.gov/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "US economic policy uncertainty index"
+        ],
+        "evidence_by_etf": {
+          "SPY": "US economic policy uncertainty index",
+          "QQQ": "US economic policy uncertainty index"
+        }
       },
       {
         "group": "Breadth",
         "name": "Constituent advance/decline, above 50/200DMA, new lows",
         "rule": "Use point-in-time membership; equal-weight ETFs are proxies only",
         "source": "https://www.spglobal.com/spdji/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "QQQE/QQQ 5d relative return",
+          "RSP/SPY 5d relative return"
+        ],
+        "evidence_by_etf": {
+          "SPY": "RSP/SPY 5d relative return",
+          "QQQ": "QQQE/QQQ 5d relative return"
+        }
       },
       {
         "group": "Systematic flows",
         "name": "CFTC equity index futures positioning",
         "rule": "Weekly delayed net positions by category; leveraged funds are not identical to CTAs",
         "source": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "Leveraged money net futures position"
+        ],
+        "evidence_by_etf": {
+          "SPY": "Leveraged money net futures position",
+          "QQQ": "Leveraged money net futures position"
+        }
       },
       {
         "group": "Systematic flows",
         "name": "Actual CTA / vol-control / risk-parity flows",
         "rule": "Require timestamped provider estimates; do not infer dollars from trend or VIX",
         "source": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "5d vol roll-off: +0%/day"
+        ],
+        "evidence_by_etf": {
+          "SPY": "5d vol roll-off: +0%/day",
+          "QQQ": "5d vol roll-off: +0%/day"
+        }
       },
       {
         "group": "Systematic flows",
         "name": "Leveraged ETF AUM and rebalance estimate",
         "rule": "Obtain dated AUM for TQQQ/QLD/SQQQ and compute L*(L-1)*AUM*index return; approximate before flows and hedges",
         "source": "https://www.proshares.com/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "+3x ETF rebalance per $1B AUM"
+        ],
+        "evidence_by_etf": {
+          "SPY": "+3x ETF rebalance per $1B AUM",
+          "QQQ": "+3x ETF rebalance per $1B AUM"
+        }
       },
       {
         "group": "Options / liquidity",
         "name": "Dealer gamma, put skew, expiry and depth",
         "rule": "Need signed dealer positioning assumptions, option OI/IV and intraday liquidity; VIX is not gamma",
         "source": "https://www.cboe.com/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "Cboe SKEW index",
+          "Short-dated fear: VIX9D/VIX",
+          "VIX level"
+        ],
+        "evidence_by_etf": {
+          "SPY": "Cboe SKEW index",
+          "QQQ": "Cboe SKEW index"
+        }
       },
       {
         "group": "Options / liquidity",
         "name": "Fund flows, buybacks, holiday / expiry seasonality",
         "rule": "Confirm cash ETF flows and liquidity; calendar effects not directional certainty",
         "source": "https://www.cboe.com/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "Down-day volume share / 10"
+        ],
+        "evidence_by_etf": {
+          "SPY": "Down-day volume share / 10",
+          "QQQ": "Down-day volume share / 10"
+        }
       },
       {
         "group": "Recovery validation",
         "name": "Catalyst and follow-through",
         "rule": "Track source/date, earnings vs sentiment vs flows, 2-3 closes, breadth, credit and failed breakout",
         "source": "https://www.sec.gov/edgar/search/",
-        "status": "MANUAL / NOT OBSERVED"
+        "status": "RELATED EVIDENCE",
+        "related_series": [
+          "3d price return"
+        ],
+        "evidence_by_etf": {
+          "SPY": "3d price return",
+          "QQQ": "3d price return"
+        }
       }
     ]
+  },
+  "evidence_revision": {
+    "retrieved_on": "2026-11-29",
+    "scope": "Backfilled published credit, macro, earnings, positioning and options evidence. First-observed score archive retained."
   }
 }
