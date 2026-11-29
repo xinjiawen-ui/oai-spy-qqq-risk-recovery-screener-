@@ -94,17 +94,17 @@ def build_checklist(close, volume, assets, credit, rates=None):
         signed("Credit","HYG/LQD 5d relative return",change(ratio("HYG","LQD"),5),"%","ETF credit proxy; duration mismatch")
         signed("Credit","HYG/SHY 5d relative return",change(ratio("HYG","SHY"),5),"%","Alternative proxy; not OAS")
         oas=credit.get("change_20_observations_bps") if credit.get("status")=="available" else None
-        add("Credit","HY OAS 20-observation change",oas,"bp","Widening stress; tightening support","STRESS" if oas is not None and oas>0 else "SUPPORT" if oas is not None and oas<0 else "WATCH","FRED BAMLH0A0HYM2",credit.get("observation_date"))
+        add("Credit","HY OAS 20-observation change",oas,"bp","Widening stress; tightening support","STRESS" if oas is not None and oas>0 else "SUPPORT" if oas is not None and oas<0 else "WATCH",credit.get("source","FRED BAMLH0A0HYM2"),credit.get("observation_date"))
         oas_level=credit.get("oas_pct") if credit.get("status")=="available" else None
-        add("Credit","HY OAS level",oas_level,"%","Context; widening and percentile matter more than a fixed threshold","STRESS" if oas_level is not None and oas_level>=6.5 else "WATCH","FRED BAMLH0A0HYM2",credit.get("observation_date"))
+        add("Credit","HY OAS level",oas_level,"%","Context; widening and percentile matter more than a fixed threshold","STRESS" if oas_level is not None and oas_level>=6.5 else "WATCH",credit.get("source","FRED BAMLH0A0HYM2"),credit.get("observation_date"))
         ig=rates.get("BAMLC0A0CM",pd.Series(dtype=float)).dropna()
         ig=ig[ig.index<date] if len(ig) else ig
         ig_date=ig.index[-1].strftime("%Y-%m-%d") if len(ig) else None
         ig_fresh=bool(len(ig) and (date-ig.index[-1]).days<=7)
         ig_level=value(ig) if ig_fresh else None
         ig_change=value(ig.diff(20)*100) if ig_fresh else None
-        add("Credit","IG OAS level",ig_level,"%","Direct investment-grade option-adjusted spread","WATCH","https://fred.stlouisfed.org/series/BAMLC0A0CM",ig_date)
-        add("Credit","IG OAS 20-observation change",ig_change,"bp","Widening stress; tightening support","STRESS" if ig_change is not None and ig_change>0 else "SUPPORT" if ig_change is not None and ig_change<0 else "WATCH","https://fred.stlouisfed.org/series/BAMLC0A0CM",ig_date)
+        add("Credit","IG OAS level",ig_level,"%","Direct investment-grade option-adjusted spread","WATCH",ig.attrs.get("source","https://fred.stlouisfed.org/series/BAMLC0A0CM"),ig_date)
+        add("Credit","IG OAS 20-observation change",ig_change,"bp","Widening stress; tightening support","STRESS" if ig_change is not None and ig_change>0 else "SUPPORT" if ig_change is not None and ig_change<0 else "WATCH",ig.attrs.get("source","https://fred.stlouisfed.org/series/BAMLC0A0CM"),ig_date)
         for k,label in [("DGS2","2Y Treasury"),("DGS5","5Y Treasury"),("DGS10","10Y Treasury"),("DFII10","10Y real Treasury"),("T10Y2Y","10Y–2Y curve")]:
             z=rates.get(k,pd.Series(dtype=float)).dropna()
             z=z[z.index<date] if len(z) else z

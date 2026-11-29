@@ -6,12 +6,16 @@ const render=new Function('d',source+'\nreturn [decisionOverview(d),evidencePane
 const [overview,evidence]=render(snapshot);
 assert.match(overview,/SPY/);
 assert.match(overview,/QQQ/);
-assert.match(overview,/Recovery confirmation/);
+assert.match(overview,/Confirmation gates/);
 if(snapshot.comprehensive_checklist){
  assert.match(evidence,/Manual evidence journal/);
  assert.match(evidence,/data-journal/);
 }
 const [empty,missing]=render({assets:{}});
-assert.match(empty,/Unavailable/);
+assert.match(empty,/Unclassified/);
 assert.match(missing,/awaits/);
 console.log('Dashboard snapshot and missing-data rendering verified');
+const sample=new Function('asset',source+"\nreturn regimeSample(asset,'Early rebound',5);");
+const outcomes=sample({regimes:{'Early rebound':{5:{samples:0}},'Market stress':{5:{samples:5}}}});
+assert.match(outcomes.note,/0 exact matches/);
+assert.equal(outcomes.stats.samples,5);
