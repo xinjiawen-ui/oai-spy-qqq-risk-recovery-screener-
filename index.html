@@ -61,6 +61,15 @@ el.innerHTML='<h2>Rebound thesis: fragility → recovery vs recovery-only</h2><p
 }catch(e){el.textContent='Rebound comparison unavailable: '+e.message+'. Run the GitHub workflow.';}
 }
 
+function regimeSample(asset,regime,h){
+ const exact=asset.regimes?.[regime]?.[h];
+ if(exact?.samples>0)return {stats:exact,note:''};
+ // Both groups meet the study's fragility >=60 condition.
+ const stress=asset.regimes?.['Market stress']?.[h];
+ if(regime==='Early rebound'&&stress?.samples>0)
+   return {stats:stress,note:'0 exact matches · market-stress comparison'};
+ return {stats:null,note:'No qualifying historical observations'};
+}
 async function loadRegimes(){
  const el=document.getElementById('regimeContent');
  try{
@@ -69,8 +78,10 @@ async function loadRegimes(){
  const d=await r.json();let html='<p>Generated '+esc(new Date(d.generated_at_utc).toLocaleString())+' · <a href="./data/regime_research.json">Download data</a></p>';
  for(const [ticker,a] of Object.entries(d.assets||{})){
  html+='<h2>'+esc(ticker)+' · '+esc(a.current_regime)+'</h2><p>Fragility '+a.fragility+' · Recovery '+a.recovery+' · Recovery 5d change '+fmt(a.recovery_change_5d,0)+'</p><div class="scroll"><table><thead><tr><td>Regime</td><th>Days</th><th>N</th><th>P(up)</th><th>Median</th><th>P10</th><th>P90</th></tr></thead><tbody>';
- for(const [regime,periods] of Object.entries(a.regimes||{}))for(const [h,s] of Object.entries(periods)){
- html+='<tr><td>'+esc(regime)+'</td><td>'+h+'</td><td>'+s.samples+'</td><td>'+fmt(s.positive_probability_pct,1)+'%</td><td>'+fmt(s.median_return_pct)+'%</td><td>'+fmt(s.p10_return_pct)+'%</td><td>'+fmt(s.p90_return_pct)+'%</td></tr>';
+ for(const [regime,periods] of Object.entries(a.regimes||{}))for(const h of Object.keys(periods)){
+ const {stats:s,note}=regimeSample(a,regime,h);
+ if(!s){html+='<tr><td>'+esc(regime)+'</td><td>'+h+'</td><td colspan="5">'+esc(note)+'</td></tr>';continue;}
+ html+='<tr><td>'+esc(regime)+(note?'<small> · '+esc(note)+'</small>':'')+'</td><td>'+h+'</td><td>'+s.samples+'</td><td>'+fmt(s.positive_probability_pct,1)+'%</td><td>'+fmt(s.median_return_pct)+'%</td><td>'+fmt(s.p10_return_pct)+'%</td><td>'+fmt(s.p90_return_pct)+'%</td></tr>';
  }html+='</tbody></table></div>';
  }
  el.innerHTML=html+'<p><small>'+esc(d.method)+'</small></p>';
@@ -96,7 +107,12 @@ function decisionOverview(d, archive, study){
    return value+'<small>'+signed(a[key]-prior[archiveKey],0)+' pts vs '+esc(prior.date)+'</small>';
  }));
  const gate=v=>v===true?'Pass':v===false?'Pending':'Unknown';
- const verdict=assets.map(a=>a.market_regime?.label||'Unclassified');
+ const verdict=assets.map(a=>{
+   const regime=a.market_regime||{};
+   if(regime.code==='UNCERTAIN'&&regime.coverage_min_pct>=90&&a.rebound_v2?.phase==='NO RELIABLE REVERSAL')
+     return 'Mixed signals · recovery unconfirmed';
+   return regime.label||'Unclassified';
+ });
  const title=verdict[0]===verdict[1]?verdict[0]:tickers.map((t,i)=>t+' · '+verdict[i]).join(' / ');
  let html='<section class="card desk"><p class="eyebrow">Daily close · market regime</p><h2>'+esc(title)+'</h2>';
  const reasons=[...new Set(assets.map(a=>a.market_regime?.reason).filter(Boolean))];
@@ -105,6 +121,13 @@ function decisionOverview(d, archive, study){
  scoreRow('Fragility / 100','risk_score','risk_coverage','fragility'),
  scoreRow('Recovery / 100','recovery_score','recovery_coverage','recovery'),
  row('Rebound phase',assets.map(a=>esc(a.rebound_v2?.phase?.toLowerCase()||'Unknown'))),
+ row('HY spread · 20 observations',tickers.map(t=>{
+   const rows=d.comprehensive_checklist?.assets?.[t]?.rows||[];
+   const spread=rows.find(r=>r.name==='HY OAS 20-observation change'&&Number.isFinite(r.value));
+   if(spread)return signed(spread.value,0)+' bp<small>'+esc(spread.value>0?'Widening':spread.value<0?'Tightening':'Flat')+' · '+esc(spread.as_of)+'</small>';
+   const proxy=rows.find(r=>r.replaces?.includes('HY OAS 20-observation change')&&Number.isFinite(r.value));
+   return proxy?fmtVal(proxy)+'<small>'+esc(proxy.name)+'</small>':'See credit evidence';
+ })),
  row('Confirmation gates',assets.map(a=>'Breadth '+gate(a.rebound_v2?.breadth_gate).toLowerCase()+'<small>Credit '+gate(a.rebound_v2?.credit_gate).toLowerCase()+'</small>')),
  row('Vol-target core',assets.map(a=>stat(a.core_exposure_pct,0,'%')))
  ])+'<p class="quiet">Confirmation requires breadth and credit to pass, positive three-session momentum, a confirmation score of at least 75 and at least 70% coverage for both rebound scores.</p><details><summary>Risk and rebound diagnostics</summary>'+table([
@@ -126,7 +149,9 @@ function decisionOverview(d, archive, study){
    }
    html+='<h3>'+t+' <small>'+esc(a.current_regime)+'</small></h3><table class="outcomes"><thead><tr><th>Sessions</th><th>Up</th><th>Median</th><th>10th–90th pct.</th><th>N</th></tr></thead><tbody>';
    for(const h of [5,10,20]){
-     const p=a.regimes[a.current_regime][h]||{};
+     const {stats:p,note}=regimeSample(a,a.current_regime,h);
+     if(note)html+='<tr><td colspan="5">'+h+' sessions · '+esc(note)+'</td></tr>';
+     if(!p)continue;
      html+='<tr><td>'+h+'</td><td>'+stat(p.positive_probability_pct,1,'%')+'</td><td>'+stat(p.median_return_pct,1,'%')+'</td><td>'+stat(p.p10_return_pct,1,'%')+' to '+stat(p.p90_return_pct,1,'%')+'</td><td>'+stat(p.samples)+'</td></tr>';
    }
    html+='</tbody></table>';
@@ -139,6 +164,25 @@ async function optionalData(name){
    return r.ok?await r.json():null;
  }catch{return null;}
 }
+// Ordered source preferences. Display each series under its own name and units.
+
+function journalContext(prompt,checklist){
+ const choices=prompt.related_series||[];
+ const seen=new Set();
+ const lines=[];
+ for(const ticker of ['SPY','QQQ']){
+   const rows=checklist.assets?.[ticker]?.rows||[];
+   const item=choices.map(name=>rows.find(r=>r.name===name&&Number.isFinite(r.value)&&r.as_of)).find(Boolean);
+   if(!item)continue;
+   const key=JSON.stringify([item.name,item.value,item.source,item.as_of]);
+   if(seen.has(key))continue;
+   seen.add(key);
+   const shared=checklist.assets?.QQQ?.rows?.some(r=>r.name===item.name&&r.value===item.value&&r.as_of===item.as_of&&r.source===item.source)
+      &&ticker==='SPY';
+   lines.push('<small>'+esc(shared?'Both ETFs':ticker)+' · '+esc(item.name)+' · '+fmtVal(item)+' · '+esc(item.as_of)+' · '+esc(item.data_kind||'MARKET')+'</small>');
+ }
+ return lines.join('')||'<small>Requires a dated release or disclosure from the source below.</small>';
+}
 function evidencePanel(d){
  const c=d.comprehensive_checklist;
  if(!c)return '<section class="card">Checklist awaits the next successful workflow.</section>';
@@ -147,7 +191,7 @@ function evidencePanel(d){
  const a=active(allA),b=active(allB);
  const day=[d.assets?.SPY?.date,d.assets?.QQQ?.date].filter(Boolean).sort().join('/');
  let html='<section class="card"><h2>Evidence checklist</h2><p>Market-wide readings are shown once where identical. ETF-specific observations are compared side by side. Effective input coverage (including explicitly labelled substitutes): SPY '+esc(c.assets?.SPY?.effective_coverage??c.assets?.SPY?.coverage??'N/A')+'% · QQQ '+esc(c.assets?.QQQ?.effective_coverage??c.assets?.QQQ?.coverage??'N/A')+'%. Primary observations: SPY '+esc(c.assets?.SPY?.coverage??'N/A')+'% · QQQ '+esc(c.assets?.QQQ?.coverage??'N/A')+'%. Replaced or unresolved raw fields remain in downloadable data; no invented observations.</p>';
- const cell=x=>x?fmtVal(x)+'<span class="state '+statusClass(x.status)+'">'+esc(x.status)+' · '+esc(x.data_kind||'MARKET')+'</span><small>'+esc(x.as_of||'No date')+'</small>':'—';
+ const cell=x=>x?fmtVal(x)+'<span class="state '+statusClass(x.status)+'">'+esc(x.status)+' · '+esc(x.data_kind||'MARKET')+'</span><small>'+esc(x.as_of||'No date')+'</small><small>'+esc(x.source||'')+'</small>':'—';
  for(const g of groupOrder){
    const ar=a.filter(x=>x.group===g),br=b.filter(x=>x.group===g);
    const names=[...new Set([...ar,...br].map(x=>x.name))];
@@ -165,12 +209,12 @@ function evidencePanel(d){
  }
  const gaps=rows=>{const replaced=new Set(rows.flatMap(x=>x.replaces||[]));return rows.filter(x=>x.value==null&&!replaced.has(x.name)).map(x=>x.name);};const unresolved=[...new Set([...gaps(allA),...gaps(allB)])];
  if(unresolved.length)html+='<details><summary>Remaining source gaps ('+unresolved.length+')</summary><p>'+unresolved.map(esc).join(' · ')+'</p><p>All direct and usable substitute feeds failed for these observations. No numerical value is implied.</p></details>';
- html+='</section><section class="card panel"><h2>Manual evidence journal</h2><p>Automatic market-price context appears above where available. Enter actual earnings, macro releases, or positioning evidence here; price proxies cannot establish these facts. Stored only in this browser; not included in automated scores and not synced to GitHub.</p><p id="journalStatus" role="status"></p>';
+ html+='</section><section class="card panel"><h2>Manual evidence journal</h2><p>Each prompt shows its closest dated observation. Market proxies and model scenarios supply context only. Enter actual earnings, macro releases, or positioning evidence here; price proxies cannot establish these facts. Stored only in this browser; not included in automated scores and not synced to GitHub.</p><p id="journalStatus" role="status"></p>';
  for(const g of groupOrder){
    const rows=(c.manual||[]).filter(x=>x.group===g);if(!rows.length)continue;
    html+='<details><summary>'+esc(groupNames[g])+'</summary>';
    for(const x of rows){const i=(c.manual||[]).indexOf(x);
-      html+='<div class="manual-row"><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.rule)+'</small><small>'+esc(x.source)+'</small></div><select aria-label="'+esc(x.name)+' status" data-journal="'+i+'-status"><option>UNOBSERVED</option><option>SUPPORT</option><option>STRESS</option><option>WATCH</option></select><textarea aria-label="'+esc(x.name)+' evidence" data-journal="'+i+'-note" placeholder="Evidence, observation date, source"></textarea></div>';
+      html+='<div class="manual-row"><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.rule)+'</small>'+journalContext(x,c)+'<small>'+esc(x.source)+'</small></div><select aria-label="'+esc(x.name)+' status" data-journal="'+i+'-status"><option value="UNOBSERVED">Add an assessment</option><option>SUPPORT</option><option>STRESS</option><option>WATCH</option></select><textarea aria-label="'+esc(x.name)+' evidence" data-journal="'+i+'-note" placeholder="Evidence, observation date, source"></textarea></div>';
    }html+='</details>';
  }
  return html+'<button id="saveJournal">Save this session journal</button><p class="quiet">Session: '+esc(day)+' · '+esc(c.version)+'</p></section>';
