@@ -1,4 +1,5 @@
 import json, pathlib, datetime
+from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 import yfinance as yf
@@ -11,7 +12,11 @@ TICKERS=["SPY","QQQ","RSP","SOXX","XLK","XLP","HYG","LQD","^VIX","^VIX3M","IEF",
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
     raw=yf.download(TICKERS,period="1y",interval="1d",auto_adjust=True,progress=False,threads=False)
-    if raw.empty: raise RuntimeError("No market data returned")
+    # Daily feeds may include a provisional or future-dated session before the close.
+    now = datetime.datetime.now(ZoneInfo("America/New_York"))
+    cutoff = now.date() if now.hour >= 16 else now.date() - datetime.timedelta(days=1)
+    raw = raw.loc[raw.index.date <= cutoff]
+    if raw.empty: raise RuntimeError("No completed market sessions returned")
     close=raw["Close"].copy()
     volume=raw["Volume"].copy()
     close=close.ffill(limit=2)
@@ -304,6 +309,7 @@ def main():
             previous=json.loads(archive_path.read_text())
             if isinstance(previous.get("records"),list): archive=previous
         except (ValueError,TypeError): pass
+    archive["records"] = [r for r in archive["records"] if r["date"] <= cutoff.isoformat()]
     existing={(r.get("date"),r.get("ticker")) for r in archive["records"]}
     for ticker,a in rows.items():
         key=(a["date"],ticker)
