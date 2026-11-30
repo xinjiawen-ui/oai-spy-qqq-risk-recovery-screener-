@@ -76,18 +76,69 @@ async function loadRegimes(){
  el.innerHTML=html+'<p><small>'+esc(d.method)+'</small></p>';
  }catch(e){el.textContent='Regime research unavailable: '+e.message;}
 }
-const scoreTile=(label,v,coverage,stress=false)=>'<div class="scoretile"><div class="label">'+esc(label)+'</div><div class="big '+(v==null||coverage==null||coverage<80?'warn':stress?(v>=60?'bad':v>=40?'warn':'good'):(v>=70?'good':'muted'))+'">'+(coverage==null||coverage<80||v==null?'N/A':fmt(v,0))+'</div><small>Coverage '+fmt(coverage,0)+'%</small></div>';
+const scoreTile=(label,v,coverage,explanation,stress=false)=>'<div class="scoretile"><div class="label">'+esc(label)+'</div><div class="big '+(v==null||coverage==null||coverage<80?'warn':stress?(v>=60?'bad':v>=40?'warn':'good'):(v>=70?'good':'muted'))+'">'+(coverage==null||coverage<80||v==null?'N/A':fmt(v,0))+'</div><small>Coverage '+fmt(coverage,0)+'%</small><p class="compact-note">'+esc(explanation)+'</p></div>';
 const groupNames={Fundamentals:'Fundamentals & AI',Macro:'Macro & rates',Credit:'Credit & funding',Breadth:'Breadth & leadership',Trend:'Price structure',Volatility:'Volatility & options','Systematic flows':'Systematic positioning','Options / liquidity':'Options & liquidity','Recovery validation':'Recovery follow-through'};
 const groupOrder=Object.keys(groupNames);
 const statusClass=s=>s==='SUPPORT'?'good':s==='STRESS'?'bad':'warn';
 const fmtVal=x=>x&&x.value!=null?fmt(x.value,2)+' '+esc(x.unit||''):'N/A';
+function scoreSpecs(a){
+ const rb=a.rebound_v2||{};
+ function drivers(rows){
+   const top=(rows||[]).filter(x=>x.score>0).sort((x,y)=>y.score-x.score).slice(0,2);
+   return top.length?' Largest contributions: '+top.map(x=>x.name+' +'+x.score).join(', ')+'.':'';
+ }
+ const groups=rb.groups||{};
+ const leading=Object.entries(groups).filter(([,x])=>x.score>0).map(([k,x])=>k.replaceAll('_',' ')+' '+x.score+'/100').join(', ');
+ return [
+   {key:'fragility',label:'Fragility',value:a.risk_score,coverage:a.risk_coverage,stress:true,note:'Higher means more stress across price, breadth, credit and rates.'+drivers(a.risk_breakdown)},
+   {key:'recovery',label:'Recovery',value:a.recovery_score,coverage:a.recovery_coverage,note:'Higher means more weighted checks show improvement.'+drivers(a.recovery_breakdown)},
+   {key:'warning',label:'Deleveraging warning',value:a.warning_score,coverage:a.warning_coverage,stress:true,note:'Share of observed warning points triggered. '+(a.warning_state||'')+'.'+drivers(a.warning_breakdown)},
+   {key:'early',label:'Early rebound',value:rb.early_score,coverage:rb.early_coverage,note:'Weights: divergence 35%, easing volatility 25%, exhaustion and price follow-through 20% each.'+(leading?' Active groups: '+leading+'.':'')},
+   {key:'confirmation',label:'Recovery confirmation',value:rb.confirmation_score,coverage:rb.confirmation_coverage,note:'Breadth and credit carry 25 points each, semis and 3-day price momentum 20 each, and falling VIX 10. Confirmation needs 75 plus improving breadth, credit and price.'}
+ ];
+}
+function historicalEvidence(d,research,horizon){
+ let html='<p>After a close in the same 20-point score band, how often did the ETF rise? Entry is the next open. Baseline uses all eligible dates for that ETF and score. Overlapping windows can count the same market episode repeatedly.</p>';
+ html+='<label>Holding period <select id="evidenceHorizon">'+[5,10,20].map(h=>'<option value="'+h+'" '+(h===horizon?'selected':'')+'>'+h+' sessions</option>').join('')+'</select></label>';
+ for(const ticker of ['SPY','QQQ']){
+   const a=d.assets?.[ticker],r=research.assets?.[ticker];
+   if(!a||!r)continue;
+   html+='<h3>'+ticker+'</h3><small>Historical sample '+esc(r.history_start||'')+' through '+esc(r.as_of)+'</small>';
+   html+='<div class="scroll"><table><thead><tr><th>Score band today</th><th>Up / cases</th><th>Up rate</th><th>Baseline</th><th>Median return</th></tr></thead><tbody>';
+   for(const s of scoreSpecs(a)){
+     const lo=Math.min(80,20*Math.floor(s.value/20)),row=r.score_bands?.[s.key]?.[lo]?.[horizon];
+     const matched=s.value!=null&&s.coverage===100;
+     const title=esc(s.label)+(matched?' · '+lo+'–'+(lo===80?100:lo+19):'');
+     html+='<tr><td>'+title+'</td>';
+     if(!matched||!row||!row.n)html+='<td colspan="4">'+(!matched?'Requires full current coverage':row?'0 matching sessions':'Historical series pending')+'</td>';
+     else html+='<td>'+row.wins+' / '+row.n+(row.n<30?' · small sample':'')+'</td><td>'+fmt(100*row.wins/row.n,1)+'%</td><td>'+fmt(row.baseline,1)+'%</td><td>'+fmt(row.median,2)+'%</td>';
+     html+='</tr>';
+   }
+   html+='</tbody></table></div>';
+ }
+ return html;
+}
+async function loadEvidence(d){
+ const el=document.getElementById('historicalEvidence');
+ if(!el)return;
+ try{
+   const response=await fetch('./data/regime_research.json?ts='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw Error();
+   const research=await response.json();
+   function render(h){
+     el.innerHTML=historicalEvidence(d,research,h);
+     el.querySelector('select').onchange=e=>render(Number(e.target.value));
+   }
+   render(10);
+ }catch(e){el.textContent='Historical outcomes could not be loaded. Reload the snapshot to retry.';}
+}
 function decisionOverview(d){
  const c=d.comprehensive_checklist||{};
  let html='<section class="grid">'+['SPY','QQQ'].map(t=>{
   const a=d.assets?.[t];if(!a)return '<article class="card"><h2>'+t+'</h2><p>Unavailable</p></article>';
   const r=a.market_regime||{}, rb=a.rebound_v2||{};
   const row=(label,v)=>'<div class="summaryline"><span>'+esc(label)+'</span><strong>'+esc(v)+'</strong></div>';
-  return '<article class="card"><div class="decision-head"><h2>'+t+'</h2><strong class="big">$'+fmt(a.close)+'</strong></div><p class="compact-note">Market close '+esc(a.date)+'</p><h2>'+esc(r.label||'Unclassified')+'</h2><p>'+esc(r.reason||'No regime diagnosis')+'</p><div class="scoregrid">'+scoreTile('Fragility',a.risk_score,a.risk_coverage,true)+scoreTile('Recovery',a.recovery_score,a.recovery_coverage)+scoreTile('Deleveraging warning',a.warning_score,a.warning_coverage,true)+scoreTile('Early rebound',rb.early_score,rb.early_coverage)+scoreTile('Recovery confirmation',rb.confirmation_score,rb.confirmation_coverage)+'</div><p class="compact-note"><strong>Phase:</strong> '+esc(rb.phase||'Unavailable')+'</p>'+row('Breadth gate',rb.breadth_gate==null?'Unavailable':rb.breadth_gate?'Pass':'Not confirmed')+row('Credit gate',rb.credit_gate==null?'Unavailable':rb.credit_gate?'Pass':'Not confirmed')+row('Legacy tactical entry',a.entry_signal?'Triggered':'Not triggered')+row('Vol-target core (model)',a.core_exposure_pct==null?'N/A':fmt(a.core_exposure_pct,1)+'%')+'<p class="compact-note">'+esc(r.action||'')+'</p>'+spark(a.history)+'</article>';
+  return '<article class="card"><div class="decision-head"><h2>'+t+'</h2><strong class="big">$'+fmt(a.close)+'</strong></div><p class="compact-note">Market close '+esc(a.date)+'</p><h2>'+esc(r.label||'Unclassified')+'</h2><p>'+esc(r.reason||'No regime diagnosis')+'</p><div class="scoregrid">'+scoreSpecs(a).map(s=>scoreTile(s.label,s.value,s.coverage,s.note,s.stress)).join('')+'</div><p class="compact-note"><strong>Phase:</strong> '+esc(rb.phase||'Unavailable')+'</p>'+row('Breadth gate',rb.breadth_gate==null?'Unavailable':rb.breadth_gate?'Pass':'Not confirmed')+row('Credit gate',rb.credit_gate==null?'Unavailable':rb.credit_gate?'Pass':'Not confirmed')+row('Legacy tactical entry',a.entry_signal?'Triggered':'Not triggered')+row('Vol-target core (model)',a.core_exposure_pct==null?'N/A':fmt(a.core_exposure_pct,1)+'%')+'<p class="compact-note">'+esc(r.action||'')+'</p>'+spark(a.history)+'</article>';
  }).join('')+'</section>';
  html+='<section class="card panel"><h2 class="section-title">Evidence at a glance</h2><p class="compact-note">Counts are observations, not independent votes or trading probabilities. Manual fundamentals and actual flows are not measured automatically.</p>';
  if(!c.assets)return html+'<p>New checklist pending refresh.</p></section>';
@@ -105,7 +156,7 @@ function evidencePanel(d){
  const active=rows=>{const replaced=new Set(rows.flatMap(x=>x.replaces||[]));return rows.filter(x=>!replaced.has(x.name)&&x.value!=null);};
  const a=active(allA),b=active(allB);
  const day=[d.assets?.SPY?.date,d.assets?.QQQ?.date].filter(Boolean).sort().join('/');
- let html='<section class="card"><h2>Evidence checklist</h2><p>Market-wide readings are shown once where identical. ETF-specific observations are compared side by side. Effective input coverage (including explicitly labelled substitutes): SPY '+esc(c.assets?.SPY?.effective_coverage??c.assets?.SPY?.coverage??'N/A')+'% · QQQ '+esc(c.assets?.QQQ?.effective_coverage??c.assets?.QQQ?.coverage??'N/A')+'%. Primary observations: SPY '+esc(c.assets?.SPY?.coverage??'N/A')+'% · QQQ '+esc(c.assets?.QQQ?.coverage??'N/A')+'%. Replaced or unresolved raw fields remain in downloadable data; no invented observations.</p>';
+ let html='<section class="card"><h2>Historical outcomes for today’s scores</h2><div id="historicalEvidence">Loading historical outcomes…</div></section><section class="card panel"><h2>Evidence checklist</h2><p>Market-wide readings are shown once where identical. ETF-specific observations are compared side by side. Effective input coverage (including explicitly labelled substitutes): SPY '+esc(c.assets?.SPY?.effective_coverage??c.assets?.SPY?.coverage??'N/A')+'% · QQQ '+esc(c.assets?.QQQ?.effective_coverage??c.assets?.QQQ?.coverage??'N/A')+'%. Primary observations: SPY '+esc(c.assets?.SPY?.coverage??'N/A')+'% · QQQ '+esc(c.assets?.QQQ?.coverage??'N/A')+'%. Replaced or unresolved raw fields remain in downloadable data; no invented observations.</p>';
  const cell=x=>x?fmtVal(x)+'<span class="state '+statusClass(x.status)+'">'+esc(x.status)+' · '+esc(x.data_kind||'MARKET')+'</span><small>'+esc(x.as_of||'No date')+'</small>':'—';
  for(const g of groupOrder){
    const ar=a.filter(x=>x.group===g),br=b.filter(x=>x.group===g);
@@ -124,15 +175,15 @@ function evidencePanel(d){
  }
  const gaps=rows=>{const replaced=new Set(rows.flatMap(x=>x.replaces||[]));return rows.filter(x=>x.value==null&&!replaced.has(x.name)).map(x=>x.name);};const unresolved=[...new Set([...gaps(allA),...gaps(allB)])];
  if(unresolved.length)html+='<details><summary>Remaining source gaps ('+unresolved.length+')</summary><p>'+unresolved.map(esc).join(' · ')+'</p><p>All direct and usable substitute feeds failed for these observations. No numerical value is implied.</p></details>';
- html+='</section><section class="card panel"><h2>Manual evidence journal</h2><p>Automatic market-price context appears above where available. Enter actual earnings, macro releases, or positioning evidence here; price proxies cannot establish these facts. Stored only in this browser; not included in automated scores and not synced to GitHub.</p><p id="journalStatus" role="status"></p>';
+ html+='</section><section class="card panel"><details><summary>Manual evidence journal · optional</summary><p>Automatic market-price context appears above where available. Enter actual earnings, macro releases, or positioning evidence here; price proxies cannot establish these facts. Stored only in this browser; not included in automated scores and not synced to GitHub.</p><p id="journalStatus" role="status"></p>';
  for(const g of groupOrder){
    const rows=(c.manual||[]).filter(x=>x.group===g);if(!rows.length)continue;
    html+='<details><summary>'+esc(groupNames[g])+'</summary>';
    for(const x of rows){const i=(c.manual||[]).indexOf(x);
-      html+='<div class="manual-row"><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.rule)+'</small><small>'+esc(x.source)+'</small></div><select aria-label="'+esc(x.name)+' status" data-journal="'+i+'-status"><option>UNOBSERVED</option><option>SUPPORT</option><option>STRESS</option><option>WATCH</option></select><textarea aria-label="'+esc(x.name)+' evidence" data-journal="'+i+'-note" placeholder="Evidence, observation date, source"></textarea></div>';
+      html+='<div class="manual-row"><div><strong>'+esc(x.name)+'</strong><small>'+esc(x.rule)+'</small><small>'+esc(x.source)+'</small></div><select aria-label="'+esc(x.name)+' status" data-journal="'+i+'-status"><option value="UNOBSERVED">No journal entry</option><option>SUPPORT</option><option>STRESS</option><option>WATCH</option></select><textarea aria-label="'+esc(x.name)+' evidence" data-journal="'+i+'-note" placeholder="Evidence, observation date, source"></textarea></div>';
    }html+='</details>';
  }
- return html+'<button id="saveJournal">Save this session journal</button><p class="quiet">Session: '+esc(day)+' · '+esc(c.version)+'</p></section>';
+ return html+'<button id="saveJournal">Save this session journal</button><p class="quiet">Session: '+esc(day)+' · '+esc(c.version)+'</p></details></section>';
 }
 function bindJournal(d){
  const root=document.getElementById('checklist'),btn=root.querySelector('#saveJournal');if(!btn)return;
@@ -148,7 +199,7 @@ async function load(){
   const age=dates.length?(Date.now()-Date.parse(dates.sort()[0]+'T00:00:00Z'))/86400000:null;
   document.querySelector('#updated').textContent='Market session: '+(dates.join(' / ')||'unknown')+' · Published '+new Date(d.generated_at_utc).toLocaleString()+(age>4?' · Check freshness':'');
   document.querySelector('#app').innerHTML=decisionOverview(d);
-  document.querySelector('#checklist').innerHTML=evidencePanel(d);bindJournal(d);
+  document.querySelector('#checklist').innerHTML=evidencePanel(d);bindJournal(d);loadEvidence(d);
   document.querySelector('#sourceNotes').innerHTML='<ul>'+(d.limitations||[]).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><p><a href="./data/latest.json">Download current raw data (JSON)</a></p>';
   return true;
  }catch(e){document.querySelector('#updated').textContent='Data unavailable: '+e.message;document.querySelector('#app').textContent='Snapshot could not be loaded.';document.querySelector('#checklist').textContent='Evidence unavailable.';return false;}

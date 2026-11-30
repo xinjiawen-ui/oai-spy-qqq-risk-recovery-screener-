@@ -6,6 +6,7 @@ import datetime, json, pathlib
 import numpy as np
 import pandas as pd
 import yfinance as yf
+from score_evidence import band_statistics, score_history
 from backtest import ASSETS, OTHERS, build_scores
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -36,7 +37,7 @@ def conditional_statistics(df,horizon,regime):
             "prob_loss_2pct":round(100*(x<=-.02).mean(),2)}
 
 def main():
-    raw=yf.download(ASSETS+OTHERS,period="10y",interval="1d",auto_adjust=True,progress=False,threads=False)
+    raw=yf.download(ASSETS+OTHERS+["IWM","XLY","XLU","^VVIX"],period="10y",interval="1d",auto_adjust=True,progress=False,threads=False)
     if raw.empty: raise RuntimeError("Missing historical market data")
     c=raw["Close"];v=raw["Volume"];op=raw["Open"]
     output={"schema_version":1,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -51,6 +52,8 @@ def main():
         scores=build_scores(c,v,ticker)
         scores["recovery_change_5d"]=scores["recovery"].diff(5)
         scores["regime"]=[classify(f,r,d) for f,r,d in zip(scores["fragility"],scores["recovery"],scores["recovery_change_5d"])]
+        complete=c.reindex(columns=ASSETS+OTHERS+["IWM","XLY","XLU","^VVIX"])
+        history=score_history(complete,v,ticker,scores)
         o=op[ticker].reindex(scores.index)
         for h in HORIZONS:
             scores["forward_"+str(h)]=o.shift(-(h+1))/o.shift(-1)-1
@@ -63,6 +66,7 @@ def main():
         output["assets"][ticker]={"as_of":covered.index[-1].strftime("%Y-%m-%d"),
             "current_regime":latest_regime,"fragility":int(latest["fragility"]),
             "recovery":int(latest["recovery"]),"recovery_change_5d":float(latest["recovery_change_5d"]),
+            "score_bands":band_statistics(history,o), "history_start":o.first_valid_index().strftime("%Y-%m-%d"),
             "regimes":stats}
     path=ROOT/"data"/"regime_research.json"
     path.parent.mkdir(exist_ok=True)
