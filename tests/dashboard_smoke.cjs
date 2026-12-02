@@ -4,8 +4,9 @@ const source=fs.readFileSync('index.html','utf8').match(/<script>([\s\S]*?)<\/sc
 const snapshot=JSON.parse(fs.readFileSync('data/latest.json','utf8'));
 const render=new Function('d',source+'\nreturn [decisionOverview(d),evidencePanel(d)];');
 const [overview,evidence]=render(snapshot);
-assert.match(overview,/SPY/);
-assert.match(overview,/QQQ/);
+assert.deepEqual(Object.keys(snapshot.assets).sort(), ['ES1', 'NQ1']);
+assert.match(overview,/data-quote="ES1"/);
+assert.match(overview,/data-quote="NQ1"/);
 assert.match(overview,/Recovery confirmation/);
 if(snapshot.comprehensive_checklist){
  assert.match(evidence,/Manual evidence journal/);

@@ -1,4 +1,4 @@
-"""Walk-forward research: daily fragility/recovery scores versus SPY/QQQ returns.
+"""Walk-forward research: daily fragility/recovery scores versus nearby ES and NQ futures returns.
 Scores are computed using information through each day's close only.
 Signals execute at the NEXT day's open and exit at the open H sessions later.
 Non-overlapping positions, cash when flat, no leverage. Costs: 5 bps per side.
@@ -7,10 +7,9 @@ Test thresholds on an expanding train set and evaluate on future calendar blocks
 import json, pathlib, datetime
 import numpy as np
 import pandas as pd
-import yfinance as yf
+from futures_data import ASSETS, download
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-ASSETS=["SPY","QQQ"]
-OTHERS=["RSP","SOXX","XLK","XLP","HYG","LQD","IEF","^VIX","^VIX3M"]
+OTHERS=["SPY","QQQ","RSP","SOXX","XLK","XLP","HYG","LQD","IEF","^VIX","^VIX3M"]
 def ema(x,n):return x.ewm(span=n,adjust=False,min_periods=n).mean()
 def pct(x,n):return x.pct_change(n,fill_method=None)*100
 def build_scores(c,v,t):
@@ -65,7 +64,7 @@ def stats(returns,trades):
             "max_drawdown_pct":dd*100,"trades":len(trades),"win_rate_pct":float(np.mean(np.array(trades)>0)*100) if trades else None,
             "exposure_pct":float(np.mean(returns!=0)*100)}
 def main():
-    raw=yf.download(ASSETS+OTHERS,period="10y",interval="1d",auto_adjust=True,progress=False,threads=False)
+    raw=download(ASSETS+OTHERS, "10y")
     if raw.empty:raise RuntimeError("No market data")
     c=raw["Close"];v=raw["Volume"];op=raw["Open"]
     result={"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),

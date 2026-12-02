@@ -2,36 +2,35 @@ import json, pathlib, datetime
 from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
-import yfinance as yf
+from futures_data import ASSETS, download, completed_cutoff
 from credit_regime import diagnose
 from market_regime import classify
 from comprehensive_checklist import build_checklist
 from resilient_inputs import fetch_inputs, augment
 
-TICKERS=["SPY","QQQ","RSP","SOXX","XLK","XLP","HYG","LQD","^VIX","^VIX3M","IEF","SHY","IWM","XLY","XLU","^VVIX","QQQE","^TNX","^IRX","^FVX","IEI","TIP","VUG","VTV","USO","UUP","^VIX9D","TQQQ"]
+TICKERS=ASSETS+["SPY","QQQ","RSP","SOXX","XLK","XLP","HYG","LQD","^VIX","^VIX3M","IEF","SHY","IWM","XLY","XLU","^VVIX","QQQE","^TNX","^IRX","^FVX","IEI","TIP","VUG","VTV","USO","UUP","^VIX9D","TQQQ"]
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def main():
-    raw=yf.download(TICKERS,period="1y",interval="1d",auto_adjust=True,progress=False,threads=False)
+    raw=download(TICKERS, "1y")
     # Daily feeds may include a provisional or future-dated session before the close.
     now = datetime.datetime.now(ZoneInfo("America/New_York"))
-    cutoff = now.date() if now.hour >= 16 else now.date() - datetime.timedelta(days=1)
+    cutoff = completed_cutoff(now)
     raw = raw.loc[raw.index.date <= cutoff]
     if raw.empty: raise RuntimeError("No completed market sessions returned")
     close=raw["Close"].copy()
     volume=raw["Volume"].copy()
-    close=close.ffill(limit=2)
+
     dates=close.index
     def s(t): return close[t] if t in close else pd.Series(dtype=float)
     def last(series):
-        a=series.dropna()
-        return float(a.iloc[-1]) if len(a) else None
+        return float(series.iloc[-1]) if len(series) and pd.notna(series.iloc[-1]) else None
     def ema(x,n): return x.ewm(span=n,adjust=False,min_periods=n).mean()
     def pct(x,n=1): return x.pct_change(n,fill_method=None)*100
     def ratio(a,b): return s(a)/s(b)
     credit=ratio("HYG","LQD"); breadth=ratio("RSP","SPY"); tech=ratio("XLK","XLP"); semi=ratio("SOXX","QQQ")
     vix=s("^VIX"); v3=s("^VIX3M")
     rows={}
-    for ticker,target in [("SPY",0.15),("QQQ",0.20)]:
+    for ticker,target in [("ES1",0.15),("NQ1",0.20)]:
         x=s(ticker)
         if len(x.dropna())<60: continue
         d=x.diff(); gain=d.clip(lower=0); loss=(-d).clip(lower=0)
@@ -291,8 +290,8 @@ def main():
       metric("HYG/SHY (alternative credit proxy)",ratio("HYG","SHY")),metric("HYG/LQD",credit),metric("HYG/LQD vs 20d EMA %",(credit/ema(credit,20)-1)*100),
       metric("VIX/VIX3M",vix/v3),metric("IEF 5d return % (Treasury duration proxy)",pct(s("IEF"),5))
     ]
-    output={"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source":"Yahoo Finance via yfinance (unofficial; may be delayed)","assets":rows,"metrics":metrics,"limitations":["RSP/SPY is a breadth proxy, not S&P 500 constituent participation.","Experimental warning and recovery confirmation thresholds are not yet walk-forward validated.","Relative ETF strength and VVIX are public proxies, not direct institutional leverage, dealer gamma, or market depth.","Missing data reduce coverage rather than counting as healthy.","Rebound radar is a descriptive research checklist, not a validated leading indicator or calibrated bottom probability.","Tactical signals use closing data; any execution is next session.","No options dealer gamma or IV skew is included."]}
-    if not rows:raise RuntimeError("No usable SPY/QQQ rows")
+    output={"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source":"Yahoo Finance nearby futures (ES=F and NQ=F), daily vendor closes","assets":rows,"metrics":metrics,"limitations":["RSP/SPY is a breadth proxy, not S&P 500 constituent participation.","Experimental warning and recovery confirmation thresholds are not yet walk-forward validated.","Relative ETF strength and VVIX are public proxies, not direct institutional leverage, dealer gamma, or market depth.","Missing data reduce coverage rather than counting as healthy.","Rebound radar is a descriptive research checklist, not a validated leading indicator or calibrated bottom probability.","Tactical signals use closing data; any execution is next session.","No options dealer gamma or IV skew is included."]}
+    if set(rows)!=set(ASSETS):raise RuntimeError("Incomplete futures snapshot")
     as_of=max(a["date"] for a in rows.values())
     inputs=fetch_inputs(as_of)
     hy=inputs.get("BAMLH0A0HYM2",pd.Series(dtype=float,index=pd.DatetimeIndex([])))
@@ -320,7 +319,7 @@ def main():
                 "recovery":a["recovery_score"],"recovery_coverage":a["recovery_coverage"],
                 "rsi14":a["rsi14"],"rsi2":a["rsi2"],
                 "credit_status":a["credit_status"],"original_score":a["original_score"],
-                "entry_signal":a["entry_signal"],"checklist_version":output["comprehensive_checklist"]["version"],"checklist_coverage":output["comprehensive_checklist"]["assets"][ticker]["coverage"],"checklist_effective_coverage":output["comprehensive_checklist"]["assets"][ticker]["effective_coverage"],"checklist_rows":output["comprehensive_checklist"]["assets"][ticker]["rows"],"market_regime":a["market_regime"]["code"],"regime_version":"six-regime-v1","model_version":"v2-2026-10-15"
+                "entry_signal":a["entry_signal"],"checklist_version":output["comprehensive_checklist"]["version"],"checklist_coverage":output["comprehensive_checklist"]["assets"][ticker]["coverage"],"checklist_effective_coverage":output["comprehensive_checklist"]["assets"][ticker]["effective_coverage"],"checklist_rows":output["comprehensive_checklist"]["assets"][ticker]["rows"],"market_regime":a["market_regime"]["code"],"regime_version":"six-regime-v1","model_version":"nearby-futures-v1"
             })
     archive["records"].sort(key=lambda r:(r["date"],r["ticker"]))
     archive_path.write_text(json.dumps(archive,indent=2,allow_nan=False))

@@ -133,7 +133,7 @@ def augment(checklist,close,assets,inputs):
         for group,name,k,base,n,sign,rule in contexts:
             row=emit(group,name,ret(k,n,base),"%",rule,"Yahoo Finance "+k+("/"+base if base else ""),direction=sign)
             if row:rows.append(row)
-        day_return=ret(ticker,1)
+        day_return=ret({"ES1":"SPY","NQ1":"QQQ"}.get(ticker,ticker),1)
         if day_return is not None:
             for lev in (3,2,-3):
                 v=1000*lev*(lev-1)*day_return/100

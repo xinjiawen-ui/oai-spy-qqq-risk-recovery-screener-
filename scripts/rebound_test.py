@@ -4,7 +4,7 @@ Uses score construction in backtest.py; all signals known at prior close.
 import json, datetime, pathlib
 import numpy as np
 import pandas as pd
-import yfinance as yf
+from futures_data import ASSETS, download
 from backtest import ASSETS, OTHERS, build_scores, stats
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 def run(df,condition,hold,cost=0.0005):
@@ -43,7 +43,7 @@ def benchmark(df):
     ret[0]-=0.0005
     return stats(ret,[float(o.iloc[-1]/o.iloc[0]-1-0.0005)])
 def main():
-    raw=yf.download(ASSETS+OTHERS,period="10y",interval="1d",auto_adjust=True,progress=False,threads=False)
+    raw=download(ASSETS+OTHERS, "10y")
     if raw.empty:raise RuntimeError("No market data returned")
     c=raw["Close"];v=raw["Volume"];op=raw["Open"]
     out={"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),

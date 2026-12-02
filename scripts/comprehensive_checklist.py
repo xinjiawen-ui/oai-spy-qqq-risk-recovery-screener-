@@ -87,9 +87,10 @@ def build_checklist(close, volume, assets, credit, rates=None):
             share=float(100*down/denom) if pd.notna(denom) and denom>0 else None
             add("Trend","Down-day volume share / 10",share,"%","60%+ distribution warning","STRESS" if share is not None and share>=60 else "WATCH")
         # ETF-specific participation; QQQE is equal-weight Nasdaq-100, not constituent breadth.
-        for t,u in [("RSP","SPY"),("QQQE","QQQ"),("SOXX",ticker),("IWM","SPY"),("XLY","XLP"),("XLK","XLU")]:
-            if t=="QQQE" and ticker=="SPY":continue
-            if t=="RSP" and ticker=="QQQ":continue
+        benchmark={"ES1":"SPY","NQ1":"QQQ"}.get(ticker,ticker)
+        for t,u in [("RSP","SPY"),("QQQE","QQQ"),("SOXX",benchmark),("IWM","SPY"),("XLY","XLP"),("XLK","XLU")]:
+            if t=="QQQE" and benchmark=="SPY":continue
+            if t=="RSP" and benchmark=="QQQ":continue
             signed("Breadth",f"{t}/{u} 5d relative return",change(ratio(t,u),5),"%","Positive relative strength supports participation / leadership")
         signed("Credit","HYG/LQD 5d relative return",change(ratio("HYG","LQD"),5),"%","ETF credit proxy; duration mismatch")
         signed("Credit","HYG/SHY 5d relative return",change(ratio("HYG","SHY"),5),"%","Alternative proxy; not OAS")
@@ -140,7 +141,7 @@ def build_checklist(close, volume, assets, credit, rates=None):
                 sigma=float(r.std()*np.sqrt(252))
                 return min(100,10/sigma) if sigma>0 else 100.
             base=allocation(ret.tail(20))
-            add("Systematic flows","Illustrative 10% vol-target exposure",base,"%","Capped 100%; not actual fund positioning","WATCH","Model: adjusted ETF returns")
+            add("Systematic flows","Illustrative 10% vol-target exposure",base,"%","Capped 100%; not actual fund positioning","WATCH","Model: underlying daily returns")
             for shock in (-.01,0,.01):
                 r=pd.Series(list(ret.tail(15))+[shock]*5)
                 delta=allocation(r)-base

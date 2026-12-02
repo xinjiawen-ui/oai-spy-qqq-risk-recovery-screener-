@@ -11,6 +11,7 @@ on:
       - '.github/workflows/dashboard.yml'
   schedule:
     - cron: '35 22 * * 1-5'
+    - cron: '15 * * * 0-5'
 permissions:
   contents: write
   pages: write
@@ -34,15 +35,20 @@ jobs:
           node --check /tmp/dashboard-inline.js
           node tests/dashboard_smoke.cjs
       - run: python -m unittest discover -s tests
-      - run: python scripts/update.py
-      - run: python scripts/backtest.py
-      - run: python scripts/rebound_test.py
-      - run: python scripts/regime_research.py
+      - if: github.event.schedule != '15 * * * 0-5'
+        run: python scripts/update.py
+      - if: github.event.schedule != '15 * * * 0-5'
+        run: python scripts/backtest.py
+      - if: github.event.schedule != '15 * * * 0-5'
+        run: python scripts/rebound_test.py
+      - if: github.event.schedule != '15 * * * 0-5'
+        run: python scripts/regime_research.py
+      - run: python scripts/futures_quotes.py
       - name: Commit latest data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/score_history.json data/backtest.json data/rebound_comparison.json data/regime_research.json
+          git add data/futures_quotes.json data/latest.json data/score_history.json data/backtest.json data/rebound_comparison.json data/regime_research.json
           if ! git diff --cached --quiet; then
             git commit -m "Refresh daily market snapshot"
             # Incorporate concurrent changes without overwriting the remote branch.

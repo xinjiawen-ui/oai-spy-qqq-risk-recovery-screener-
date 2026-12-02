@@ -5,7 +5,7 @@ Overlapping forward windows are descriptive, not independent trades.
 import datetime, json, pathlib
 import numpy as np
 import pandas as pd
-import yfinance as yf
+from futures_data import ASSETS, download
 from score_evidence import band_statistics, score_history
 from backtest import ASSETS, OTHERS, build_scores
 
@@ -37,11 +37,11 @@ def conditional_statistics(df,horizon,regime):
             "prob_loss_2pct":round(100*(x<=-.02).mean(),2)}
 
 def main():
-    raw=yf.download(ASSETS+OTHERS+["IWM","XLY","XLU","^VVIX"],period="10y",interval="1d",auto_adjust=True,progress=False,threads=False)
+    raw=download(ASSETS+OTHERS+["IWM","XLY","XLU","^VVIX"], "10y")
     if raw.empty: raise RuntimeError("Missing historical market data")
     c=raw["Close"];v=raw["Volume"];op=raw["Open"]
     output={"schema_version":1,"generated_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
-            "method":"Ten-year daily adjusted prices; score at close t, hypothetical entry open t+1, exit open t+1+H; historical overlapping observations; NOT calibrated future probabilities or a tradable backtest.",
+            "method":"Ten-year nearby futures prices and adjusted ETF context; score at close t, hypothetical entry open t+1, exit open t+1+H; historical overlapping observations; NOT calibrated future probabilities or a tradable backtest.",
             "regime_definitions":{"Early rebound":"Fragility >=60, Recovery >=50, Recovery 5-day change >0",
                                   "Market stress":"Fragility >=60, excluding early rebound",
                                   "Healthy expansion":"Fragility <40, Recovery >=60, Recovery 5-day change >=0",

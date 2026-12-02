@@ -1,6 +1,8 @@
-# SPY / QQQ Market Risk & Recovery Research Terminal
+# ES1 / NQ1 Futures Risk & Recovery Tracker
 
 [Open the dashboard](https://xinjiawen-ui.github.io/oai-spy-qqq-risk-recovery-screener-/)
+
+ES1 and NQ1 use Yahoo nearby futures ES=F and NQ=F. The hourly delayed quote includes its observation time. Daily technicals and tactical actions use completed shared futures and cash-market dates, after 5 p.m. New York time. Futures-only holidays have no new scored snapshot. Benchmark ETFs supply participation and leadership factors. Vendor roll conventions may differ from other continuous charts. Historical returns measure unlevered price changes and omit roll execution, collateral interest and margin. Pre-migration observations retain their original ETF symbols.
 
 ## Architecture
 

@@ -1,11 +1,11 @@
 {
-  "generated_at_utc": "2026-12-02T00:40:32.895353+00:00",
-  "source": "Yahoo Finance via yfinance (unofficial; may be delayed)",
+  "generated_at_utc": "2026-12-02T03:41:45.318206+00:00",
+  "source": "Yahoo Finance nearby futures (ES=F and NQ=F), daily vendor closes",
   "assets": {
-    "SPY": {
+    "ES1": {
       "rebound_v2": {
         "version": "v2.1",
-        "phase": "NO RELIABLE REVERSAL",
+        "phase": "RECOVERY CONFIRMATION",
         "early_score": 20,
         "early_coverage": 100,
         "groups": {
@@ -34,10 +34,10 @@
             "possible": 3
           }
         },
-        "confirmation_score": 75,
+        "confirmation_score": 100,
         "confirmation_coverage": 100,
         "credit_gate": true,
-        "breadth_gate": false,
+        "breadth_gate": true,
         "method": "Grouped descriptive evidence; not calibrated, not backtested."
       },
       "rebound_radar": {
@@ -98,9 +98,9 @@
           "credit_3d_pct": 1.0290606093770194,
           "breadth_3d_pct": -1.7430690031240648,
           "semi_3d_pct": 7.094304364038018,
-          "vix_3d_pct": -28.13432545830813,
+          "vix_3d_pct": -31.919407544767065,
           "vvix_3d_pct": -22.05754684873531,
-          "price_3d_pct": 3.118456146960602
+          "price_3d_pct": 3.0504117013514964
         }
       },
       "warning_score": 20,
@@ -157,10 +157,10 @@
         }
       ],
       "recovery_state": "CONFIRMED RE-RISK WATCH",
-      "recovery_confirmations": 5,
+      "recovery_confirmations": 6,
       "recovery_confirmation_coverage": 6,
       "recovery_confirmation_flags": {
-        "Breadth improving": false,
+        "Breadth improving": true,
         "Credit improving": true,
         "Semiconductors stabilizing": true,
         "Five-day price momentum positive": true,
@@ -168,23 +168,23 @@
         "Risk-on participation": true
       },
       "stress_diagnostics": {
-        "volatility_acceleration": 0.3696776133973346,
-        "vvix_vs_ema20": 0.8268877921622584,
-        "down_volume_share": 0.8778391184980117,
-        "negative_days_10": 5.0,
-        "drawdown_63d_pct": -5.139334054128241,
+        "volatility_acceleration": 0.4266499006130276,
+        "vvix_vs_ema20": 0.8287780303631771,
+        "down_volume_share": 0.6725130257039419,
+        "negative_days_10": 6.0,
+        "drawdown_63d_pct": -5.826136652273306,
         "participation": {
-          "Small caps vs SPY": 0.46993447378820274,
-          "Discretionary vs staples": 3.1188787863366096,
-          "Tech vs utilities": -1.0479344118262235
+          "Small caps vs SPY": 0.577233567750568,
+          "Discretionary vs staples": 2.988545871858417,
+          "Tech vs utilities": -1.5935612978171032
         }
       },
-      "close": 739.0499877929688,
-      "rsi14": 50.21159655608699,
+      "close": 7415.25,
+      "rsi14": 48.85434249550816,
       "rsi2": 100.0,
-      "realized_vol_20d": 0.32155685957740526,
-      "core_exposure_pct": 46.6,
-      "original_score": 1,
+      "realized_vol_20d": 0.3180957819703051,
+      "core_exposure_pct": 47.2,
+      "original_score": 2,
       "original_coverage": 5,
       "original_factors": {
         "Trend": {
@@ -204,17 +204,17 @@
           "available": true
         },
         "Tech defensive rotation": {
-          "flag": false,
+          "flag": true,
           "available": true
         }
       },
-      "risk_score": 25,
+      "risk_score": 20,
       "risk_coverage": 100,
       "risk_breakdown": [
         {
           "name": "Breadth proxy",
           "weight": 25,
-          "score": 10,
+          "score": 0,
           "coverage": 25
         },
         {
@@ -226,7 +226,7 @@
         {
           "name": "Sector leadership",
           "weight": 15,
-          "score": 0,
+          "score": 5,
           "coverage": 15
         },
         {
@@ -248,19 +248,19 @@
           "coverage": 10
         }
       ],
-      "recovery_score": 85,
+      "recovery_score": 90,
       "recovery_coverage": 100,
       "recovery_breakdown": [
         {
           "name": "Breadth improvement",
           "weight": 25,
-          "score": 10,
+          "score": 25,
           "coverage": 25
         },
         {
           "name": "Semis / tech stabilization",
           "weight": 20,
-          "score": 20,
+          "score": 15,
           "coverage": 20
         },
         {
@@ -272,7 +272,7 @@
         {
           "name": "Price / volume reversal",
           "weight": 15,
-          "score": 15,
+          "score": 10,
           "coverage": 15
         },
         {
@@ -296,380 +296,380 @@
       "date": "2026-12-01",
       "history": [
         {
+          "date": "2026-07-27",
+          "close": 7448.25
+        },
+        {
+          "date": "2026-07-28",
+          "close": 7465.25
+        },
+        {
           "date": "2026-07-29",
-          "close": 727.65
+          "close": 7351.25
         },
         {
           "date": "2026-07-30",
-          "close": 739.85
+          "close": 7472.5
         },
         {
           "date": "2026-07-31",
-          "close": 745.18
+          "close": 7519.25
         },
         {
           "date": "2026-08-03",
-          "close": 755.79
+          "close": 7628.25
         },
         {
           "date": "2026-08-04",
-          "close": 769.42
+          "close": 7765.5
         },
         {
           "date": "2026-08-05",
-          "close": 767.88
+          "close": 7749.5
         },
         {
           "date": "2026-08-06",
-          "close": 766.66
+          "close": 7734.75
         },
         {
           "date": "2026-08-07",
-          "close": 771.34
+          "close": 7779.75
         },
         {
           "date": "2026-08-10",
-          "close": 771.12
+          "close": 7776.75
         },
         {
           "date": "2026-08-11",
-          "close": 768.65
+          "close": 7747.5
         },
         {
           "date": "2026-08-12",
-          "close": 770.58
+          "close": 7770.5
         },
         {
           "date": "2026-08-13",
-          "close": 775.95
+          "close": 7822.5
         },
         {
           "date": "2026-08-14",
-          "close": 774.42
+          "close": 7805.0
         },
         {
           "date": "2026-08-17",
-          "close": 770.76
+          "close": 7768.75
         },
         {
           "date": "2026-08-18",
-          "close": 765.55
+          "close": 7714.0
         },
         {
           "date": "2026-08-19",
-          "close": 767.15
+          "close": 7729.0
         },
         {
           "date": "2026-08-20",
-          "close": 760.71
+          "close": 7662.5
         },
         {
           "date": "2026-08-21",
-          "close": 763.82
+          "close": 7691.25
         },
         {
           "date": "2026-08-24",
-          "close": 761.58
+          "close": 7669.75
         },
         {
           "date": "2026-08-25",
-          "close": 764.01
+          "close": 7692.0
         },
         {
           "date": "2026-08-26",
-          "close": 764.18
+          "close": 7690.0
         },
         {
           "date": "2026-08-27",
-          "close": 769.19
+          "close": 7742.5
         },
         {
           "date": "2026-08-28",
-          "close": 767.44
+          "close": 7722.0
         },
         {
           "date": "2026-08-31",
-          "close": 765.15
+          "close": 7699.0
         },
         {
           "date": "2026-09-01",
-          "close": 759.89
+          "close": 7642.75
         },
         {
           "date": "2026-09-02",
-          "close": 763.26
+          "close": 7676.5
         },
         {
           "date": "2026-09-03",
-          "close": 771.25
+          "close": 7754.75
         },
         {
           "date": "2026-09-04",
-          "close": 768.28
-        },
-        {
-          "date": "2026-09-07",
-          "close": 768.28
+          "close": 7722.0
         },
         {
           "date": "2026-09-08",
-          "close": 764.06
+          "close": 7680.5
         },
         {
           "date": "2026-09-09",
-          "close": 760.51
+          "close": 7643.75
         },
         {
           "date": "2026-09-10",
-          "close": 755.95
+          "close": 7598.5
         },
         {
           "date": "2026-09-11",
-          "close": 762.4
+          "close": 7659.5
         },
         {
           "date": "2026-09-14",
-          "close": 759.0
+          "close": 7625.0
         },
         {
           "date": "2026-09-15",
-          "close": 755.51
+          "close": 7589.25
         },
         {
           "date": "2026-09-16",
-          "close": 752.18
+          "close": 7556.5
         },
         {
           "date": "2026-09-17",
-          "close": 760.71
+          "close": 7640.0
         },
         {
           "date": "2026-09-18",
-          "close": 761.69
+          "close": 7657.35
         },
         {
           "date": "2026-09-21",
-          "close": 773.5
+          "close": 7833.5
         },
         {
           "date": "2026-09-22",
-          "close": 773.38
+          "close": 7831.75
         },
         {
           "date": "2026-09-23",
-          "close": 767.81
+          "close": 7772.5
         },
         {
           "date": "2026-09-24",
-          "close": 767.18
+          "close": 7767.0
         },
         {
           "date": "2026-09-25",
-          "close": 771.35
+          "close": 7803.75
         },
         {
           "date": "2026-09-28",
-          "close": 765.61
+          "close": 7746.75
         },
         {
           "date": "2026-09-29",
-          "close": 764.2
+          "close": 7732.0
         },
         {
           "date": "2026-09-30",
-          "close": 762.63
+          "close": 7715.5
         },
         {
           "date": "2026-10-01",
-          "close": 763.99
+          "close": 7724.0
         },
         {
           "date": "2026-10-02",
-          "close": 769.64
+          "close": 7777.25
         },
         {
           "date": "2026-10-05",
-          "close": 774.83
+          "close": 7826.25
         },
         {
           "date": "2026-10-06",
-          "close": 779.09
+          "close": 7874.0
         },
         {
           "date": "2026-10-07",
-          "close": 777.22
+          "close": 7852.75
         },
         {
           "date": "2026-10-08",
-          "close": 773.93
+          "close": 7816.25
         },
         {
           "date": "2026-10-09",
-          "close": 778.57
+          "close": 7859.75
         },
         {
           "date": "2026-10-12",
-          "close": 778.1
+          "close": 7858.0
         },
         {
           "date": "2026-10-13",
-          "close": 778.01
+          "close": 7855.75
         },
         {
           "date": "2026-10-14",
-          "close": 769.6
+          "close": 7770.25
         },
         {
           "date": "2026-10-15",
-          "close": 771.79
+          "close": 7791.0
         },
         {
           "date": "2026-10-16",
-          "close": 763.25
+          "close": 7704.25
         },
         {
           "date": "2026-10-19",
-          "close": 766.48
+          "close": 7734.5
         },
         {
           "date": "2026-10-20",
-          "close": 769.05
+          "close": 7755.25
         },
         {
           "date": "2026-10-21",
-          "close": 773.09
+          "close": 7800.25
         },
         {
           "date": "2026-10-22",
-          "close": 763.96
+          "close": 7704.5
         },
         {
           "date": "2026-10-23",
-          "close": 759.97
+          "close": 7659.75
         },
         {
           "date": "2026-10-26",
-          "close": 765.37
+          "close": 7714.5
         },
         {
           "date": "2026-10-27",
-          "close": 769.66
+          "close": 7758.25
         },
         {
           "date": "2026-10-28",
-          "close": 772.31
+          "close": 7783.25
         },
         {
           "date": "2026-10-29",
-          "close": 769.36
+          "close": 7754.25
         },
         {
           "date": "2026-10-30",
-          "close": 755.72
+          "close": 7614.0
         },
         {
           "date": "2026-11-02",
-          "close": 752.1
+          "close": 7574.5
         },
         {
           "date": "2026-11-03",
-          "close": 754.35
+          "close": 7596.75
         },
         {
           "date": "2026-11-04",
-          "close": 766.81
+          "close": 7720.5
         },
         {
           "date": "2026-11-05",
-          "close": 733.0
+          "close": 7383.0
         },
         {
           "date": "2026-11-06",
-          "close": 735.29
+          "close": 7402.0
         },
         {
           "date": "2026-11-09",
-          "close": 752.69
+          "close": 7574.25
         },
         {
           "date": "2026-11-10",
-          "close": 749.92
+          "close": 7544.25
         },
         {
           "date": "2026-11-11",
-          "close": 759.81
+          "close": 7640.5
         },
         {
           "date": "2026-11-12",
-          "close": 757.12
+          "close": 7615.25
         },
         {
           "date": "2026-11-13",
-          "close": 754.37
+          "close": 7583.0
         },
         {
           "date": "2026-11-16",
-          "close": 739.95
+          "close": 7439.0
         },
         {
           "date": "2026-11-17",
-          "close": 732.44
+          "close": 7359.0
         },
         {
           "date": "2026-11-18",
-          "close": 730.2
+          "close": 7340.5
         },
         {
           "date": "2026-11-19",
-          "close": 715.87
+          "close": 7197.25
         },
         {
           "date": "2026-11-20",
-          "close": 689.81
+          "close": 6935.0
         },
         {
           "date": "2026-11-23",
-          "close": 722.29
+          "close": 7254.5
         },
         {
           "date": "2026-11-24",
-          "close": 718.78
+          "close": 7217.5
         },
         {
           "date": "2026-11-25",
-          "close": 716.7
-        },
-        {
-          "date": "2026-11-26",
-          "close": 716.7
+          "close": 7195.75
         },
         {
           "date": "2026-11-27",
-          "close": 728.32
+          "close": 7308.25
         },
         {
           "date": "2026-11-30",
-          "close": 732.92
+          "close": 7351.0
         },
         {
           "date": "2026-12-01",
-          "close": 739.05
+          "close": 7415.25
         }
       ],
       "market_regime": {
-        "code": "FRAGILE_BULL",
-        "label": "Fragile Bull",
-        "action": "Monitor participation and reduce concentrated beta.",
-        "reason": "Constructive conditions, but confirmation remains incomplete.",
+        "code": "HEALTHY_BULL",
+        "label": "Healthy Bull",
+        "action": "Maintain volatility-targeted core; buy orderly pullbacks.",
+        "reason": "Low fragility with strong breadth, credit and recovery confirmation.",
         "coverage_min_pct": 100,
         "method_version": "six-regime-v1",
         "confidence": "descriptive only; not a calibrated probability"
       }
     },
-    "QQQ": {
+    "NQ1": {
       "rebound_v2": {
         "version": "v2.1",
-        "phase": "NO RELIABLE REVERSAL",
+        "phase": "RECOVERY CONFIRMATION",
         "early_score": 20,
         "early_coverage": 100,
         "groups": {
@@ -698,10 +698,10 @@
             "possible": 3
           }
         },
-        "confirmation_score": 75,
+        "confirmation_score": 100,
         "confirmation_coverage": 100,
         "credit_gate": true,
-        "breadth_gate": false,
+        "breadth_gate": true,
         "method": "Grouped descriptive evidence; not calibrated, not backtested."
       },
       "rebound_radar": {
@@ -762,12 +762,12 @@
           "credit_3d_pct": 1.0290606093770194,
           "breadth_3d_pct": -1.7430690031240648,
           "semi_3d_pct": 7.094304364038018,
-          "vix_3d_pct": -28.13432545830813,
+          "vix_3d_pct": -31.919407544767065,
           "vvix_3d_pct": -22.05754684873531,
-          "price_3d_pct": 5.691482893489885
+          "price_3d_pct": 5.605310293962695
         }
       },
-      "warning_score": 20,
+      "warning_score": 5,
       "warning_coverage": 100,
       "warning_state": "LOW WARNING",
       "warning_breakdown": [
@@ -798,7 +798,7 @@
         {
           "name": "Distribution volume",
           "weight": 15,
-          "score": 15,
+          "score": 0,
           "coverage": 15
         },
         {
@@ -821,10 +821,10 @@
         }
       ],
       "recovery_state": "CONFIRMED RE-RISK WATCH",
-      "recovery_confirmations": 5,
+      "recovery_confirmations": 6,
       "recovery_confirmation_coverage": 6,
       "recovery_confirmation_flags": {
-        "Breadth improving": false,
+        "Breadth improving": true,
         "Credit improving": true,
         "Semiconductors stabilizing": true,
         "Five-day price momentum positive": true,
@@ -832,23 +832,23 @@
         "Risk-on participation": true
       },
       "stress_diagnostics": {
-        "volatility_acceleration": 0.44391742099917725,
-        "vvix_vs_ema20": 0.8268877921622584,
-        "down_volume_share": 0.8007880138591014,
-        "negative_days_10": 4.0,
-        "drawdown_63d_pct": -11.801327771398807,
+        "volatility_acceleration": 0.6276854333998115,
+        "vvix_vs_ema20": 0.8287780303631771,
+        "down_volume_share": 0.5682013073138769,
+        "negative_days_10": 5.0,
+        "drawdown_63d_pct": -12.451065248981596,
         "participation": {
-          "Small caps vs SPY": 0.46993447378820274,
-          "Discretionary vs staples": 3.1188787863366096,
-          "Tech vs utilities": -1.0479344118262235
+          "Small caps vs SPY": 0.577233567750568,
+          "Discretionary vs staples": 2.988545871858417,
+          "Tech vs utilities": -1.5935612978171032
         }
       },
-      "close": 670.010009765625,
-      "rsi14": 50.30963420278907,
+      "close": 27563.25,
+      "rsi14": 49.10287164973844,
       "rsi2": 100.0,
-      "realized_vol_20d": 0.48131886121152456,
-      "core_exposure_pct": 41.6,
-      "original_score": 1,
+      "realized_vol_20d": 0.4685907295745577,
+      "core_exposure_pct": 42.7,
+      "original_score": 2,
       "original_coverage": 5,
       "original_factors": {
         "Trend": {
@@ -868,17 +868,17 @@
           "available": true
         },
         "Tech defensive rotation": {
-          "flag": false,
+          "flag": true,
           "available": true
         }
       },
-      "risk_score": 25,
+      "risk_score": 20,
       "risk_coverage": 100,
       "risk_breakdown": [
         {
           "name": "Breadth proxy",
           "weight": 25,
-          "score": 10,
+          "score": 0,
           "coverage": 25
         },
         {
@@ -890,7 +890,7 @@
         {
           "name": "Sector leadership",
           "weight": 15,
-          "score": 0,
+          "score": 5,
           "coverage": 15
         },
         {
@@ -912,19 +912,19 @@
           "coverage": 10
         }
       ],
-      "recovery_score": 85,
+      "recovery_score": 90,
       "recovery_coverage": 100,
       "recovery_breakdown": [
         {
           "name": "Breadth improvement",
           "weight": 25,
-          "score": 10,
+          "score": 25,
           "coverage": 25
         },
         {
           "name": "Semis / tech stabilization",
           "weight": 20,
-          "score": 20,
+          "score": 15,
           "coverage": 20
         },
         {
@@ -936,7 +936,7 @@
         {
           "name": "Price / volume reversal",
           "weight": 15,
-          "score": 15,
+          "score": 10,
           "coverage": 15
         },
         {
@@ -960,371 +960,371 @@
       "date": "2026-12-01",
       "history": [
         {
+          "date": "2026-07-27",
+          "close": 28190.0
+        },
+        {
+          "date": "2026-07-28",
+          "close": 27922.0
+        },
+        {
           "date": "2026-07-29",
-          "close": 661.04
+          "close": 27342.0
         },
         {
           "date": "2026-07-30",
-          "close": 682.84
+          "close": 28237.75
         },
         {
           "date": "2026-07-31",
-          "close": 687.27
+          "close": 28404.25
         },
         {
           "date": "2026-08-03",
-          "close": 699.34
+          "close": 28891.75
         },
         {
           "date": "2026-08-04",
-          "close": 723.1
+          "close": 29863.5
         },
         {
           "date": "2026-08-05",
-          "close": 716.55
+          "close": 29615.0
         },
         {
           "date": "2026-08-06",
-          "close": 713.91
+          "close": 29488.25
         },
         {
           "date": "2026-08-07",
-          "close": 722.28
+          "close": 29834.75
         },
         {
           "date": "2026-08-10",
-          "close": 720.12
+          "close": 29737.0
         },
         {
           "date": "2026-08-11",
-          "close": 717.7
+          "close": 29626.0
         },
         {
           "date": "2026-08-12",
-          "close": 722.95
+          "close": 29853.25
         },
         {
           "date": "2026-08-13",
-          "close": 731.31
+          "close": 30188.5
         },
         {
           "date": "2026-08-14",
-          "close": 730.31
+          "close": 30141.75
         },
         {
           "date": "2026-08-17",
-          "close": 729.11
+          "close": 30096.0
         },
         {
           "date": "2026-08-18",
-          "close": 716.76
+          "close": 29586.0
         },
         {
           "date": "2026-08-19",
-          "close": 715.33
+          "close": 29512.75
         },
         {
           "date": "2026-08-20",
-          "close": 710.19
+          "close": 29300.5
         },
         {
           "date": "2026-08-21",
-          "close": 712.7
+          "close": 29387.75
         },
         {
           "date": "2026-08-24",
-          "close": 705.58
+          "close": 29105.75
         },
         {
           "date": "2026-08-25",
-          "close": 709.98
+          "close": 29276.75
         },
         {
           "date": "2026-08-26",
-          "close": 710.63
+          "close": 29289.5
         },
         {
           "date": "2026-08-27",
-          "close": 720.36
+          "close": 29695.75
         },
         {
           "date": "2026-08-28",
-          "close": 715.68
+          "close": 29491.75
         },
         {
           "date": "2026-08-31",
-          "close": 716.01
+          "close": 29513.0
         },
         {
           "date": "2026-09-01",
-          "close": 706.9
+          "close": 29125.5
         },
         {
           "date": "2026-09-02",
-          "close": 708.5
+          "close": 29186.25
         },
         {
           "date": "2026-09-03",
-          "close": 716.92
+          "close": 29524.75
         },
         {
           "date": "2026-09-04",
-          "close": 718.21
-        },
-        {
-          "date": "2026-09-07",
-          "close": 718.21
+          "close": 29565.25
         },
         {
           "date": "2026-09-08",
-          "close": 717.61
+          "close": 29538.75
         },
         {
           "date": "2026-09-09",
-          "close": 715.56
+          "close": 29448.75
         },
         {
           "date": "2026-09-10",
-          "close": 707.95
+          "close": 29135.25
         },
         {
           "date": "2026-09-11",
-          "close": 714.14
+          "close": 29387.0
         },
         {
           "date": "2026-09-14",
-          "close": 708.44
+          "close": 29152.25
         },
         {
           "date": "2026-09-15",
-          "close": 703.81
+          "close": 28955.0
         },
         {
           "date": "2026-09-16",
-          "close": 703.99
+          "close": 28963.5
         },
         {
           "date": "2026-09-17",
-          "close": 716.17
+          "close": 29446.75
         },
         {
           "date": "2026-09-18",
-          "close": 720.7
+          "close": 29613.68
         },
         {
           "date": "2026-09-21",
-          "close": 741.47
+          "close": 30784.75
         },
         {
           "date": "2026-09-22",
-          "close": 747.46
+          "close": 31028.5
         },
         {
           "date": "2026-09-23",
-          "close": 741.21
+          "close": 30764.75
         },
         {
           "date": "2026-09-24",
-          "close": 741.1
+          "close": 30766.75
         },
         {
           "date": "2026-09-25",
-          "close": 744.5
+          "close": 30889.25
         },
         {
           "date": "2026-09-28",
-          "close": 736.53
+          "close": 30566.25
         },
         {
           "date": "2026-09-29",
-          "close": 737.93
+          "close": 30613.25
         },
         {
           "date": "2026-09-30",
-          "close": 739.77
+          "close": 30698.75
         },
         {
           "date": "2026-10-01",
-          "close": 742.03
+          "close": 30760.5
         },
         {
           "date": "2026-10-02",
-          "close": 749.58
+          "close": 31061.75
         },
         {
           "date": "2026-10-05",
-          "close": 756.2
+          "close": 31317.75
         },
         {
           "date": "2026-10-06",
-          "close": 759.66
+          "close": 31483.25
         },
         {
           "date": "2026-10-07",
-          "close": 757.73
+          "close": 31402.25
         },
         {
           "date": "2026-10-08",
-          "close": 747.58
+          "close": 30969.5
         },
         {
           "date": "2026-10-09",
-          "close": 751.27
+          "close": 31108.75
         },
         {
           "date": "2026-10-12",
-          "close": 746.04
+          "close": 30898.25
         },
         {
           "date": "2026-10-13",
-          "close": 743.57
+          "close": 30791.5
         },
         {
           "date": "2026-10-14",
-          "close": 728.95
+          "close": 30182.75
         },
         {
           "date": "2026-10-15",
-          "close": 728.0
+          "close": 30143.75
         },
         {
           "date": "2026-10-16",
-          "close": 709.8
+          "close": 29391.5
         },
         {
           "date": "2026-10-19",
-          "close": 718.36
+          "close": 29722.5
         },
         {
           "date": "2026-10-20",
-          "close": 717.63
+          "close": 29675.25
         },
         {
           "date": "2026-10-21",
-          "close": 725.2
+          "close": 30007.0
         },
         {
           "date": "2026-10-22",
-          "close": 704.47
+          "close": 29142.0
         },
         {
           "date": "2026-10-23",
-          "close": 704.4
+          "close": 29117.75
         },
         {
           "date": "2026-10-26",
-          "close": 712.2
+          "close": 29437.25
         },
         {
           "date": "2026-10-27",
-          "close": 721.25
+          "close": 29812.0
         },
         {
           "date": "2026-10-28",
-          "close": 725.61
+          "close": 29979.5
         },
         {
           "date": "2026-10-29",
-          "close": 715.34
+          "close": 29562.0
         },
         {
           "date": "2026-10-30",
-          "close": 690.49
+          "close": 28534.0
         },
         {
           "date": "2026-11-02",
-          "close": 681.09
+          "close": 28127.5
         },
         {
           "date": "2026-11-03",
-          "close": 685.28
+          "close": 28305.75
         },
         {
           "date": "2026-11-04",
-          "close": 691.95
+          "close": 28566.75
         },
         {
           "date": "2026-11-05",
-          "close": 647.05
+          "close": 26752.0
         },
         {
           "date": "2026-11-06",
-          "close": 656.1
+          "close": 27085.25
         },
         {
           "date": "2026-11-09",
-          "close": 679.35
+          "close": 28014.5
         },
         {
           "date": "2026-11-10",
-          "close": 674.76
+          "close": 27835.25
         },
         {
           "date": "2026-11-11",
-          "close": 690.38
+          "close": 28473.25
         },
         {
           "date": "2026-11-12",
-          "close": 688.17
+          "close": 28384.5
         },
         {
           "date": "2026-11-13",
-          "close": 679.89
+          "close": 28034.75
         },
         {
           "date": "2026-11-16",
-          "close": 661.75
+          "close": 27284.25
         },
         {
           "date": "2026-11-17",
-          "close": 656.95
+          "close": 27075.5
         },
         {
           "date": "2026-11-18",
-          "close": 659.51
+          "close": 27186.75
         },
         {
           "date": "2026-11-19",
-          "close": 645.04
+          "close": 26600.25
         },
         {
           "date": "2026-11-20",
-          "close": 608.45
+          "close": 25126.5
         },
         {
           "date": "2026-11-23",
-          "close": 651.03
+          "close": 26808.0
         },
         {
           "date": "2026-11-24",
-          "close": 638.1
+          "close": 26275.75
         },
         {
           "date": "2026-11-25",
-          "close": 633.93
-        },
-        {
-          "date": "2026-11-26",
-          "close": 633.93
+          "close": 26100.25
         },
         {
           "date": "2026-11-27",
-          "close": 650.99
+          "close": 26765.0
         },
         {
           "date": "2026-11-30",
-          "close": 658.15
+          "close": 27100.5
         },
         {
           "date": "2026-12-01",
-          "close": 670.01
+          "close": 27563.25
         }
       ],
       "market_regime": {
-        "code": "FRAGILE_BULL",
-        "label": "Fragile Bull",
-        "action": "Monitor participation and reduce concentrated beta.",
-        "reason": "Constructive conditions, but confirmation remains incomplete.",
+        "code": "HEALTHY_BULL",
+        "label": "Healthy Bull",
+        "action": "Maintain volatility-targeted core; buy orderly pullbacks.",
+        "reason": "Low fragility with strong breadth, credit and recovery confirmation.",
         "coverage_min_pct": 100,
         "method_version": "six-regime-v1",
         "confidence": "descriptive only; not a calibrated probability"
@@ -1339,17 +1339,17 @@
     },
     {
       "name": "VVIX / EMA20",
-      "value": 0.8268877921622584,
+      "value": 0.8287780303631771,
       "date": "2026-12-01"
     },
     {
       "name": "IWM/SPY vs EMA20 %",
-      "value": 0.46993447378820274,
+      "value": 0.577233567750568,
       "date": "2026-12-01"
     },
     {
       "name": "XLY/XLP vs EMA20 %",
-      "value": 3.1188787863366096,
+      "value": 2.988545871858417,
       "date": "2026-12-01"
     },
     {
@@ -1359,7 +1359,7 @@
     },
     {
       "name": "VIX 5d change %",
-      "value": -26.934750444131474,
+      "value": -27.648386094354137,
       "date": "2026-12-01"
     },
     {
@@ -1369,7 +1369,7 @@
     },
     {
       "name": "RSP/SPY vs 20d EMA %",
-      "value": 0.2746102226954372,
+      "value": 0.45803997230737803,
       "date": "2026-12-01"
     },
     {
@@ -1379,7 +1379,7 @@
     },
     {
       "name": "SOXX/QQQ vs 20d EMA %",
-      "value": 1.0547074602740958,
+      "value": 0.5733799387990013,
       "date": "2026-12-01"
     },
     {
@@ -1394,7 +1394,7 @@
     },
     {
       "name": "HYG/LQD vs 20d EMA %",
-      "value": 0.17060863504374524,
+      "value": 0.09855131875040612,
       "date": "2026-12-01"
     },
     {
@@ -1429,12 +1429,12 @@
     "version": "november-checklist-v3-resilient",
     "experimental": true,
     "assets": {
-      "SPY": {
+      "ES1": {
         "rows": [
           {
             "group": "Systematic flows",
             "name": "5d trend return",
-            "value": 2.3204,
+            "value": 2.2159,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "SUPPORT",
@@ -1445,7 +1445,7 @@
           {
             "group": "Systematic flows",
             "name": "20d trend return",
-            "value": -1.7351,
+            "value": -2.1024,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
@@ -1456,7 +1456,7 @@
           {
             "group": "Systematic flows",
             "name": "50d trend return",
-            "value": -4.4538,
+            "value": -5.3392,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
@@ -1467,7 +1467,7 @@
           {
             "group": "Systematic flows",
             "name": "100d trend return",
-            "value": -1.863,
+            "value": -2.6902,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
@@ -1478,7 +1478,7 @@
           {
             "group": "Systematic flows",
             "name": "200d trend return",
-            "value": 9.2515,
+            "value": 8.2439,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "SUPPORT",
@@ -1489,7 +1489,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA20",
-            "value": 0.4413,
+            "value": 0.26,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "SUPPORT",
@@ -1500,7 +1500,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA50",
-            "value": -1.1774,
+            "value": -1.5099,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -1511,7 +1511,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA100",
-            "value": -1.2689,
+            "value": -1.7209,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -1522,10 +1522,10 @@
           {
             "group": "Trend",
             "name": "Distance to EMA200",
-            "value": 0.4731,
+            "value": -0.1416,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
-            "status": "SUPPORT",
+            "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
             "as_of": "2026-12-01",
             "data_kind": "MARKET"
@@ -1533,7 +1533,7 @@
           {
             "group": "Trend",
             "name": "RSI14",
-            "value": 49.5934,
+            "value": 48.8543,
             "unit": "",
             "rule": "Oversold below 30; overbought above 70; not standalone entry",
             "status": "WATCH",
@@ -1544,7 +1544,7 @@
           {
             "group": "Trend",
             "name": "63-session drawdown",
-            "value": -5.1393,
+            "value": -5.8261,
             "unit": "%",
             "rule": "Stress at -10% or worse; watch at -5%",
             "status": "WATCH",
@@ -1566,7 +1566,7 @@
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 68.078,
+            "value": 67.2513,
             "unit": "%",
             "rule": "60%+ distribution warning",
             "status": "STRESS",
@@ -1874,7 +1874,7 @@
           {
             "group": "Volatility",
             "name": "Realised volatility acceleration 5d/20d",
-            "value": 0.4255,
+            "value": 0.4266,
             "unit": "x",
             "rule": "1.3x or higher flags accelerating risk",
             "status": "WATCH",
@@ -1885,7 +1885,7 @@
           {
             "group": "Volatility",
             "name": "^VIX 5d change",
-            "value": -26.9348,
+            "value": -27.6484,
             "unit": "%",
             "rule": "Falling fear supports stabilization; rising >=15% warns",
             "status": "SUPPORT",
@@ -1918,7 +1918,7 @@
           {
             "group": "Systematic flows",
             "name": "Realised volatility 10d",
-            "value": 35.2762,
+            "value": 34.8719,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
@@ -1929,7 +1929,7 @@
           {
             "group": "Systematic flows",
             "name": "Realised volatility 20d",
-            "value": 32.1834,
+            "value": 31.8096,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
@@ -1940,7 +1940,7 @@
           {
             "group": "Systematic flows",
             "name": "Realised volatility 30d",
-            "value": 27.0739,
+            "value": 26.8284,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
@@ -1951,7 +1951,7 @@
           {
             "group": "Systematic flows",
             "name": "Realised volatility 60d",
-            "value": 20.2977,
+            "value": 20.4287,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
@@ -1962,18 +1962,18 @@
           {
             "group": "Systematic flows",
             "name": "Illustrative 10% vol-target exposure",
-            "value": 31.0719,
+            "value": 31.4371,
             "unit": "%",
             "rule": "Capped 100%; not actual fund positioning",
             "status": "WATCH",
-            "source": "Model: adjusted ETF returns",
+            "source": "Model: underlying daily returns",
             "as_of": "2026-12-01",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: -1%/day",
-            "value": 6.6218,
+            "value": 6.7344,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
@@ -1984,7 +1984,7 @@
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: +0%/day",
-            "value": 7.7194,
+            "value": 7.8156,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
@@ -1995,7 +1995,7 @@
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: +1%/day",
-            "value": 6.0732,
+            "value": 6.0603,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
@@ -2006,7 +2006,7 @@
           {
             "group": "Recovery validation",
             "name": "3d price return",
-            "value": 3.1185,
+            "value": 3.0504,
             "unit": "%",
             "rule": "Positive follow-through, not confirmation alone",
             "status": "SUPPORT",
@@ -2017,7 +2017,7 @@
           {
             "group": "Recovery validation",
             "name": "Distance from prior 10d low",
-            "value": 7.1382,
+            "value": 6.925,
             "unit": "%",
             "rule": "New closing low warns; higher low requires persistence",
             "status": "WATCH",
@@ -2225,7 +2225,7 @@
           {
             "group": "Options / liquidity",
             "name": "Tail-risk sentiment: VIX 5d change",
-            "value": -26.9348,
+            "value": -27.6484,
             "unit": "%",
             "rule": "Implied volatility, not dealer gamma or flows",
             "status": "SUPPORT",
@@ -2282,12 +2282,12 @@
         "direct_coverage": 74,
         "effective_coverage": 100
       },
-      "QQQ": {
+      "NQ1": {
         "rows": [
           {
             "group": "Systematic flows",
             "name": "5d trend return",
-            "value": 2.9154,
+            "value": 2.8173,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "SUPPORT",
@@ -2298,7 +2298,7 @@
           {
             "group": "Systematic flows",
             "name": "20d trend return",
-            "value": -1.6268,
+            "value": -2.006,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
@@ -2309,7 +2309,7 @@
           {
             "group": "Systematic flows",
             "name": "50d trend return",
-            "value": -9.6376,
+            "value": -10.4646,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
@@ -2320,7 +2320,7 @@
           {
             "group": "Systematic flows",
             "name": "100d trend return",
-            "value": -7.5536,
+            "value": -8.2212,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
@@ -2331,7 +2331,7 @@
           {
             "group": "Systematic flows",
             "name": "200d trend return",
-            "value": 11.6912,
+            "value": 11.1276,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "SUPPORT",
@@ -2342,7 +2342,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA20",
-            "value": 0.8836,
+            "value": 0.671,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "SUPPORT",
@@ -2353,7 +2353,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA50",
-            "value": -2.4504,
+            "value": -2.7877,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -2364,7 +2364,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA100",
-            "value": -3.6013,
+            "value": -3.9982,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -2375,7 +2375,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA200",
-            "value": -2.1495,
+            "value": -2.6049,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -2386,7 +2386,7 @@
           {
             "group": "Trend",
             "name": "RSI14",
-            "value": 49.624,
+            "value": 49.1029,
             "unit": "",
             "rule": "Oversold below 30; overbought above 70; not standalone entry",
             "status": "WATCH",
@@ -2397,7 +2397,7 @@
           {
             "group": "Trend",
             "name": "63-session drawdown",
-            "value": -11.8013,
+            "value": -12.4511,
             "unit": "%",
             "rule": "Stress at -10% or worse; watch at -5%",
             "status": "STRESS",
@@ -2419,10 +2419,10 @@
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 60.1342,
+            "value": 56.8201,
             "unit": "%",
             "rule": "60%+ distribution warning",
-            "status": "STRESS",
+            "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
             "as_of": "2026-12-01",
             "data_kind": "MARKET"
@@ -2727,7 +2727,7 @@
           {
             "group": "Volatility",
             "name": "Realised volatility acceleration 5d/20d",
-            "value": 0.6234,
+            "value": 0.6277,
             "unit": "x",
             "rule": "1.3x or higher flags accelerating risk",
             "status": "WATCH",
@@ -2738,7 +2738,7 @@
           {
             "group": "Volatility",
             "name": "^VIX 5d change",
-            "value": -26.9348,
+            "value": -27.6484,
             "unit": "%",
             "rule": "Falling fear supports stabilization; rising >=15% warns",
             "status": "SUPPORT",
@@ -2771,7 +2771,7 @@
           {
             "group": "Systematic flows",
             "name": "Realised volatility 10d",
-            "value": 53.5483,
+            "value": 51.8531,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
@@ -2782,7 +2782,7 @@
           {
             "group": "Systematic flows",
             "name": "Realised volatility 20d",
-            "value": 48.193,
+            "value": 46.8591,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
@@ -2793,7 +2793,7 @@
           {
             "group": "Systematic flows",
             "name": "Realised volatility 30d",
-            "value": 41.9369,
+            "value": 40.9507,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
@@ -2804,7 +2804,7 @@
           {
             "group": "Systematic flows",
             "name": "Realised volatility 60d",
-            "value": 31.8145,
+            "value": 31.648,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
@@ -2815,18 +2815,18 @@
           {
             "group": "Systematic flows",
             "name": "Illustrative 10% vol-target exposure",
-            "value": 20.7499,
+            "value": 21.3406,
             "unit": "%",
             "rule": "Capped 100%; not actual fund positioning",
             "status": "WATCH",
-            "source": "Model: adjusted ETF returns",
+            "source": "Model: underlying daily returns",
             "as_of": "2026-12-01",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: -1%/day",
-            "value": 4.2626,
+            "value": 4.3935,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
@@ -2837,7 +2837,7 @@
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: +0%/day",
-            "value": 4.6176,
+            "value": 4.7645,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
@@ -2848,7 +2848,7 @@
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: +1%/day",
-            "value": 4.1797,
+            "value": 4.273,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
@@ -2859,7 +2859,7 @@
           {
             "group": "Recovery validation",
             "name": "3d price return",
-            "value": 5.6915,
+            "value": 5.6053,
             "unit": "%",
             "rule": "Positive follow-through, not confirmation alone",
             "status": "SUPPORT",
@@ -2870,7 +2870,7 @@
           {
             "group": "Recovery validation",
             "name": "Distance from prior 10d low",
-            "value": 10.1175,
+            "value": 9.6979,
             "unit": "%",
             "rule": "New closing low warns; higher low requires persistence",
             "status": "WATCH",
@@ -3078,7 +3078,7 @@
           {
             "group": "Options / liquidity",
             "name": "Tail-risk sentiment: VIX 5d change",
-            "value": -26.9348,
+            "value": -27.6484,
             "unit": "%",
             "rule": "Implied volatility, not dealer gamma or flows",
             "status": "SUPPORT",
