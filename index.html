@@ -132,13 +132,45 @@ async function loadEvidence(d){
    render(10);
  }catch(e){el.textContent='Historical outcomes could not be loaded. Reload the snapshot to retry.';}
 }
+function tacticalAction(a, rows, now = Date.now()){
+ const rb=a.rebound_v2||{};
+ const age=(now-Date.parse(a.date+'T00:00:00Z'))/86400000;
+ const usable=(value,coverage)=>Number.isFinite(value)&&Number.isFinite(coverage)&&coverage>=80;
+ const stressReady=usable(a.risk_score,a.risk_coverage)&&usable(a.warning_score,a.warning_coverage);
+ const recoveryReady=usable(a.recovery_score,a.recovery_coverage)&&usable(rb.confirmation_score,rb.confirmation_coverage);
+ const earlyReady=usable(rb.early_score,rb.early_coverage);
+ const hold='Hold current tactical exposure';
+ if(!(age>=0&&age<=4)||!stressReady)
+   return [hold,'The session is stale or the stress scores have insufficient coverage.','Reassess after a fresh close with at least 80% coverage on both stress scores.'];
+ const stressed=name=>rows.some(x=>x.name===name&&x.value!=null&&x.status==='STRESS');
+ const marketStress=[['credit',stressed('HYG/LQD 5d relative return')],['volatility',stressed('VIX/VIX3M')],['trend',stressed('Distance to EMA50')]].filter(pair=>pair[1]).map(pair=>pair[0]);
+ if(a.warning_score>=70||(a.risk_score>=65&&marketStress.length>=2))
+   return ['Reduce tactical exposure',a.warning_score>=70?'Deleveraging warning reached '+a.warning_score+'/100.':'Fragility is '+a.risk_score+'/100 with stress in '+marketStress.join(' and ')+'.','Reassess once warning falls below 70 and elevated fragility loses cross-market confirmation.'];
+ if(!recoveryReady||rb.credit_gate==null||rb.breadth_gate==null)
+   return [hold,'Recovery scores or confirmation gates have incomplete evidence.','Wait for both gates and sufficient recovery-score coverage.'];
+ const missing=[];
+ if(a.risk_score>=50)missing.push('fragility below 50');
+ if(a.warning_score>=50)missing.push('warning below 50');
+ if(a.recovery_score<60)missing.push('recovery of at least 60');
+ if(rb.confirmation_score<75)missing.push('confirmation of at least 75');
+ if(!rb.breadth_gate)missing.push('improving breadth');
+ if(!rb.credit_gate)missing.push('improving credit');
+ const price=a.rebound_radar?.inputs?.price_3d_pct;
+ if(!(Number.isFinite(price)&&price>0))missing.push('positive three-session price momentum');
+ if(marketStress.length>=2)missing.push('fewer than two stressed credit, volatility and trend checks');
+ if(!missing.length)
+   return ['Size up in stages','Price, breadth and credit confirm the recovery while fragility and warning are below 50.','If already at your tactical allocation, hold. Reassess if a confirmation gate fails or a stress threshold is crossed.'];
+ const reason=earlyReady&&rb.early_score>=60?'Early stabilization is visible, but confirmation is incomplete.':'Recovery '+a.recovery_score+'/100, confirmation '+rb.confirmation_score+'/100 and warning '+a.warning_score+'/100.';
+ return [hold,reason,'Before adding, look for '+missing.join(', ')+'.'];
+}
 function decisionOverview(d){
  const c=d.comprehensive_checklist||{};
  let html='<section class="grid">'+['SPY','QQQ'].map(t=>{
   const a=d.assets?.[t];if(!a)return '<article class="card"><h2>'+t+'</h2><p>Unavailable</p></article>';
   const r=a.market_regime||{}, rb=a.rebound_v2||{};
+  const [action,why,next]=tacticalAction(a,c.assets?.[t]?.rows||[]);
   const row=(label,v)=>'<div class="summaryline"><span>'+esc(label)+'</span><strong>'+esc(v)+'</strong></div>';
-  return '<article class="card"><div class="decision-head"><h2>'+t+'</h2><strong class="big">$'+fmt(a.close)+'</strong></div><p class="compact-note">Market close '+esc(a.date)+'</p><h2>'+esc(r.label||'Unclassified')+'</h2><p>'+esc(r.reason||'No regime diagnosis')+'</p><div class="scoregrid">'+scoreSpecs(a).map(s=>scoreTile(s.label,s.value,s.coverage,s.note,s.stress)).join('')+'</div><p class="compact-note"><strong>Phase:</strong> '+esc(rb.phase||'Unavailable')+'</p>'+row('Breadth gate',rb.breadth_gate==null?'Unavailable':rb.breadth_gate?'Pass':'Not confirmed')+row('Credit gate',rb.credit_gate==null?'Unavailable':rb.credit_gate?'Pass':'Not confirmed')+row('Legacy tactical entry',a.entry_signal?'Triggered':'Not triggered')+row('Vol-target core (model)',a.core_exposure_pct==null?'N/A':fmt(a.core_exposure_pct,1)+'%')+'<p class="compact-note">'+esc(r.action||'')+'</p>'+spark(a.history)+'</article>';
+  return '<article class="card"><div class="decision-head"><h2>'+t+'</h2><strong class="big">$'+fmt(a.close)+'</strong></div><p class="compact-note">Market close '+esc(a.date)+'</p><h2>'+esc(action)+'</h2><p>'+esc(why)+' '+esc(next)+'</p><small>Experimental tactical rule · reviewed each close</small><h3>'+esc(r.label||'Unclassified')+'</h3><p>'+esc(r.reason||'No regime diagnosis')+'</p><div class="scoregrid">'+scoreSpecs(a).map(s=>scoreTile(s.label,s.value,s.coverage,s.note,s.stress)).join('')+'</div><p class="compact-note"><strong>Phase:</strong> '+esc(rb.phase||'Unavailable')+'</p>'+row('Breadth gate',rb.breadth_gate==null?'Unavailable':rb.breadth_gate?'Pass':'Not confirmed')+row('Credit gate',rb.credit_gate==null?'Unavailable':rb.credit_gate?'Pass':'Not confirmed')+row('Legacy tactical entry',a.entry_signal?'Triggered':'Not triggered')+row('Vol-target core (model)',a.core_exposure_pct==null?'N/A':fmt(a.core_exposure_pct,1)+'%')+spark(a.history)+'</article>';
  }).join('')+'</section>';
  html+='<section class="card panel"><h2 class="section-title">Evidence at a glance</h2><p class="compact-note">Counts are observations, not independent votes or trading probabilities. Manual fundamentals and actual flows are not measured automatically.</p>';
  if(!c.assets)return html+'<p>New checklist pending refresh.</p></section>';
