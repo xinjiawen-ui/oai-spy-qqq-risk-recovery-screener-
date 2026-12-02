@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T22:39:29.124646+00:00",
+  "generated_at_utc": "2026-12-02T00:40:32.895353+00:00",
   "source": "Yahoo Finance via yfinance (unofficial; may be delayed)",
   "assets": {
     "SPY": {
@@ -168,7 +168,7 @@
         "Risk-on participation": true
       },
       "stress_diagnostics": {
-        "volatility_acceleration": 0.36967761339733474,
+        "volatility_acceleration": 0.3696776133973346,
         "vvix_vs_ema20": 0.8268877921622584,
         "down_volume_share": 0.8778391184980117,
         "negative_days_10": 5.0,
@@ -180,7 +180,7 @@
         }
       },
       "close": 739.0499877929688,
-      "rsi14": 50.21159655608339,
+      "rsi14": 50.21159655608699,
       "rsi2": 100.0,
       "realized_vol_20d": 0.32155685957740526,
       "core_exposure_pct": 46.6,
@@ -832,7 +832,7 @@
         "Risk-on participation": true
       },
       "stress_diagnostics": {
-        "volatility_acceleration": 0.4439174209991777,
+        "volatility_acceleration": 0.44391742099917725,
         "vvix_vs_ema20": 0.8268877921622584,
         "down_volume_share": 0.8007880138591014,
         "negative_days_10": 4.0,
@@ -844,9 +844,9 @@
         }
       },
       "close": 670.010009765625,
-      "rsi14": 50.30963420221897,
+      "rsi14": 50.30963420278907,
       "rsi2": 100.0,
-      "realized_vol_20d": 0.4813188612115246,
+      "realized_vol_20d": 0.48131886121152456,
       "core_exposure_pct": 41.6,
       "original_score": 1,
       "original_coverage": 5,
@@ -1379,7 +1379,7 @@
     },
     {
       "name": "SOXX/QQQ vs 20d EMA %",
-      "value": 1.0547074602955453,
+      "value": 1.0547074602740958,
       "date": "2026-12-01"
     },
     {
@@ -1394,7 +1394,7 @@
     },
     {
       "name": "HYG/LQD vs 20d EMA %",
-      "value": 0.1706086667326412,
+      "value": 0.17060863504374524,
       "date": "2026-12-01"
     },
     {
@@ -2419,7 +2419,7 @@
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 60.2677,
+            "value": 60.1342,
             "unit": "%",
             "rule": "60%+ distribution warning",
             "status": "STRESS",
