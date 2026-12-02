@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T03:41:34.602363+00:00",
+  "generated_at_utc": "2026-12-02T03:44:28.277069+00:00",
   "method": "10-year rolling-history walk-forward; train first 60%, select on training, evaluate final 40%; next-open entry/exit, non-overlap, 5bps/side; no leverage; cash 0%; no benchmark risk-free subtraction.",
   "results": {
     "ES1": [

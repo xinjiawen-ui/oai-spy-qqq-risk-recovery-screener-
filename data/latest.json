@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T03:41:45.318206+00:00",
+  "generated_at_utc": "2026-12-02T03:43:56.639158+00:00",
   "source": "Yahoo Finance nearby futures (ES=F and NQ=F), daily vendor closes",
   "assets": {
     "ES1": {
@@ -174,9 +174,9 @@
         "negative_days_10": 6.0,
         "drawdown_63d_pct": -5.826136652273306,
         "participation": {
-          "Small caps vs SPY": 0.577233567750568,
-          "Discretionary vs staples": 2.988545871858417,
-          "Tech vs utilities": -1.5935612978171032
+          "Small caps vs SPY": 0.5772335677469043,
+          "Discretionary vs staples": 2.9885458718896807,
+          "Tech vs utilities": -1.5935612978235314
         }
       },
       "close": 7415.25,
@@ -838,9 +838,9 @@
         "negative_days_10": 5.0,
         "drawdown_63d_pct": -12.451065248981596,
         "participation": {
-          "Small caps vs SPY": 0.577233567750568,
-          "Discretionary vs staples": 2.988545871858417,
-          "Tech vs utilities": -1.5935612978171032
+          "Small caps vs SPY": 0.5772335677469043,
+          "Discretionary vs staples": 2.9885458718896807,
+          "Tech vs utilities": -1.5935612978235314
         }
       },
       "close": 27563.25,
@@ -1344,12 +1344,12 @@
     },
     {
       "name": "IWM/SPY vs EMA20 %",
-      "value": 0.577233567750568,
+      "value": 0.5772335677469043,
       "date": "2026-12-01"
     },
     {
       "name": "XLY/XLP vs EMA20 %",
-      "value": 2.988545871858417,
+      "value": 2.9885458718896807,
       "date": "2026-12-01"
     },
     {
@@ -1394,7 +1394,7 @@
     },
     {
       "name": "HYG/LQD vs 20d EMA %",
-      "value": 0.09855131875040612,
+      "value": 0.09855132149889645,
       "date": "2026-12-01"
     },
     {
