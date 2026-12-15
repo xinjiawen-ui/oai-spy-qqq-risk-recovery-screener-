@@ -1,22 +1,22 @@
 {
-  "generated_at_utc": "2026-12-12T11:55:50.779058+00:00",
+  "generated_at_utc": "2026-12-15T16:09:58.205430+00:00",
   "source": "Yahoo Finance nearby futures (ES=F and NQ=F), daily vendor closes",
   "assets": {
     "ES1": {
       "rebound_v2": {
         "version": "v2.1",
         "phase": "SELLING EXHAUSTION WATCH",
-        "early_score": 38,
+        "early_score": 22,
         "early_coverage": 100,
         "groups": {
           "exhaustion": {
-            "score": 100,
+            "score": 50,
             "coverage": 100,
             "observed": 2,
             "possible": 2
           },
           "divergence": {
-            "score": 30,
+            "score": 35,
             "coverage": 100,
             "observed": 3,
             "possible": 3
@@ -28,7 +28,7 @@
             "possible": 2
           },
           "price_followthrough": {
-            "score": 40,
+            "score": 0,
             "coverage": 100,
             "observed": 3,
             "possible": 3
@@ -41,8 +41,8 @@
         "method": "Grouped descriptive evidence; not calibrated, not backtested."
       },
       "rebound_radar": {
-        "state": "EARLY REVERSAL WATCH",
-        "hits": 4,
+        "state": "POTENTIAL STABILIZATION",
+        "hits": 2,
         "available": 8,
         "signals": [
           {
@@ -53,7 +53,7 @@
           },
           {
             "name": "RSI(2) deeply oversold",
-            "triggered": true,
+            "triggered": false,
             "available": true,
             "interpretation": "Short-term exhaustion; can persist during a crash"
           },
@@ -65,13 +65,13 @@
           },
           {
             "name": "Equal weight improves while price remains weak",
-            "triggered": false,
+            "triggered": true,
             "available": true,
             "interpretation": "Broadening beneath index-level weakness"
           },
           {
             "name": "Semiconductors outperform during weakness",
-            "triggered": true,
+            "triggered": false,
             "available": true,
             "interpretation": "Growth leadership may stabilize ahead of QQQ"
           },
@@ -89,28 +89,28 @@
           },
           {
             "name": "First positive daily return",
-            "triggered": true,
+            "triggered": false,
             "available": true,
             "interpretation": "Reversal confirmation, not a leading signal"
           }
         ],
         "inputs": {
-          "credit_3d_pct": -0.6570014411574787,
-          "breadth_3d_pct": -0.06440407606310705,
-          "semi_3d_pct": 3.5987712896337953,
-          "vix_3d_pct": 6.504810266865424,
-          "vvix_3d_pct": 5.427665496089307,
-          "price_3d_pct": -2.654410245816985
+          "credit_3d_pct": -0.6402720252671523,
+          "breadth_3d_pct": 0.09402314451476546,
+          "semi_3d_pct": -1.2600945594669843,
+          "vix_3d_pct": 18.716841069918644,
+          "vvix_3d_pct": 5.798846673367453,
+          "price_3d_pct": -3.7512475479230423
         }
       },
-      "warning_score": 50,
+      "warning_score": 30,
       "warning_coverage": 100,
-      "warning_state": "REDUCE EXPOSURE WATCH",
+      "warning_state": "MONITOR",
       "warning_breakdown": [
         {
           "name": "Participation weakening",
           "weight": 20,
-          "score": 20,
+          "score": 0,
           "coverage": 20
         },
         {
@@ -157,7 +157,7 @@
         }
       ],
       "recovery_state": "NO RECOVERY CONFIRMATION",
-      "recovery_confirmations": 0,
+      "recovery_confirmations": 1,
       "recovery_confirmation_coverage": 6,
       "recovery_confirmation_flags": {
         "Breadth improving": false,
@@ -165,25 +165,25 @@
         "Semiconductors stabilizing": false,
         "Five-day price momentum positive": false,
         "VIX cooling": false,
-        "Risk-on participation": false
+        "Risk-on participation": true
       },
       "stress_diagnostics": {
-        "volatility_acceleration": 0.7990307086454026,
-        "vvix_vs_ema20": 1.0122855808020457,
-        "down_volume_share": 0.41511570135224324,
-        "negative_days_10": 4.0,
-        "drawdown_63d_pct": -10.22669545339091,
+        "volatility_acceleration": 0.7987384901251248,
+        "vvix_vs_ema20": 1.001116136239085,
+        "down_volume_share": 0.5234848188762069,
+        "negative_days_10": 5.0,
+        "drawdown_63d_pct": -11.204597409194816,
         "participation": {
-          "Small caps vs SPY": 0.026195649318538905,
-          "Discretionary vs staples": -0.21792865682747076,
-          "Tech vs utilities": -0.1047522600693962
+          "Small caps vs SPY": 0.23354230600607373,
+          "Discretionary vs staples": 0.16160685495070215,
+          "Tech vs utilities": -2.4846939926186695
         }
       },
-      "close": 7068.75,
-      "rsi14": 35.911149987360346,
-      "rsi2": 6.93832599118943,
-      "realized_vol_20d": 0.2739466277520157,
-      "core_exposure_pct": 54.8,
+      "close": 6991.75,
+      "rsi14": 33.32203042486043,
+      "rsi2": 16.981132075471706,
+      "realized_vol_20d": 0.2751758496243482,
+      "core_exposure_pct": 54.5,
       "original_score": 3,
       "original_coverage": 5,
       "original_factors": {
@@ -248,7 +248,7 @@
           "coverage": 10
         }
       ],
-      "recovery_score": 20,
+      "recovery_score": 15,
       "recovery_coverage": 100,
       "recovery_breakdown": [
         {
@@ -272,7 +272,7 @@
         {
           "name": "Price / volume reversal",
           "weight": 15,
-          "score": 5,
+          "score": 0,
           "coverage": 15
         },
         {
@@ -293,12 +293,8 @@
       "credit_status": "FAIL",
       "credit_alt_status": "FAIL",
       "oversold": true,
-      "date": "2026-12-11",
+      "date": "2026-12-14",
       "history": [
-        {
-          "date": "2026-08-06",
-          "close": 7734.75
-        },
         {
           "date": "2026-08-07",
           "close": 7779.75
@@ -654,13 +650,17 @@
         {
           "date": "2026-12-11",
           "close": 7068.75
+        },
+        {
+          "date": "2026-12-14",
+          "close": 6991.75
         }
       ],
       "market_regime": {
-        "code": "DELEVERAGING",
-        "label": "Deleveraging / Risk-Off",
-        "action": "Prioritize capital preservation; avoid automatic dip buys.",
-        "reason": "Fragility and deleveraging warning remain elevated.",
+        "code": "UNCERTAIN",
+        "label": "Uncertain / Transitioning",
+        "action": "Wait for better data or persistent confirmation.",
+        "reason": "Conflicting stress and recovery indicators.",
         "coverage_min_pct": 100,
         "method_version": "six-regime-v1",
         "confidence": "descriptive only; not a calibrated probability"
@@ -670,7 +670,7 @@
       "rebound_v2": {
         "version": "v2.1",
         "phase": "SELLING EXHAUSTION WATCH",
-        "early_score": 28,
+        "early_score": 22,
         "early_coverage": 100,
         "groups": {
           "exhaustion": {
@@ -680,7 +680,7 @@
             "possible": 2
           },
           "divergence": {
-            "score": 30,
+            "score": 35,
             "coverage": 100,
             "observed": 3,
             "possible": 3
@@ -692,7 +692,7 @@
             "possible": 2
           },
           "price_followthrough": {
-            "score": 40,
+            "score": 0,
             "coverage": 100,
             "observed": 3,
             "possible": 3
@@ -706,7 +706,7 @@
       },
       "rebound_radar": {
         "state": "POTENTIAL STABILIZATION",
-        "hits": 3,
+        "hits": 2,
         "available": 8,
         "signals": [
           {
@@ -729,13 +729,13 @@
           },
           {
             "name": "Equal weight improves while price remains weak",
-            "triggered": false,
+            "triggered": true,
             "available": true,
             "interpretation": "Broadening beneath index-level weakness"
           },
           {
             "name": "Semiconductors outperform during weakness",
-            "triggered": true,
+            "triggered": false,
             "available": true,
             "interpretation": "Growth leadership may stabilize ahead of QQQ"
           },
@@ -753,28 +753,28 @@
           },
           {
             "name": "First positive daily return",
-            "triggered": true,
+            "triggered": false,
             "available": true,
             "interpretation": "Reversal confirmation, not a leading signal"
           }
         ],
         "inputs": {
-          "credit_3d_pct": -0.6570014411574787,
-          "breadth_3d_pct": -0.06440407606310705,
-          "semi_3d_pct": 3.5987712896337953,
-          "vix_3d_pct": 6.504810266865424,
-          "vvix_3d_pct": 5.427665496089307,
-          "price_3d_pct": -1.4618350615805076
+          "credit_3d_pct": -0.6402720252671523,
+          "breadth_3d_pct": 0.09402314451476546,
+          "semi_3d_pct": -1.2600945594669843,
+          "vix_3d_pct": 18.716841069918644,
+          "vvix_3d_pct": 5.798846673367453,
+          "price_3d_pct": -3.3365260329003
         }
       },
-      "warning_score": 50,
+      "warning_score": 30,
       "warning_coverage": 100,
-      "warning_state": "REDUCE EXPOSURE WATCH",
+      "warning_state": "MONITOR",
       "warning_breakdown": [
         {
           "name": "Participation weakening",
           "weight": 20,
-          "score": 20,
+          "score": 0,
           "coverage": 20
         },
         {
@@ -821,7 +821,7 @@
         }
       ],
       "recovery_state": "NO RECOVERY CONFIRMATION",
-      "recovery_confirmations": 0,
+      "recovery_confirmations": 1,
       "recovery_confirmation_coverage": 6,
       "recovery_confirmation_flags": {
         "Breadth improving": false,
@@ -829,24 +829,24 @@
         "Semiconductors stabilizing": false,
         "Five-day price momentum positive": false,
         "VIX cooling": false,
-        "Risk-on participation": false
+        "Risk-on participation": true
       },
       "stress_diagnostics": {
-        "volatility_acceleration": 0.7447732497401056,
-        "vvix_vs_ema20": 1.0122855808020457,
-        "down_volume_share": 0.41152632519954707,
-        "negative_days_10": 4.0,
-        "drawdown_63d_pct": -16.39204974073515,
+        "volatility_acceleration": 0.7236010037410506,
+        "vvix_vs_ema20": 1.001116136239085,
+        "down_volume_share": 0.5146007274156397,
+        "negative_days_10": 5.0,
+        "drawdown_63d_pct": -17.456901685817062,
         "participation": {
-          "Small caps vs SPY": 0.026195649318538905,
-          "Discretionary vs staples": -0.21792865682747076,
-          "Tech vs utilities": -0.1047522600693962
+          "Small caps vs SPY": 0.23354230600607373,
+          "Discretionary vs staples": 0.16160685495070215,
+          "Tech vs utilities": -2.4846939926186695
         }
       },
-      "close": 26322.5,
-      "rsi14": 42.415957988350904,
-      "rsi2": 26.131293817718287,
-      "realized_vol_20d": 0.4089488173537483,
+      "close": 25987.25,
+      "rsi14": 40.2354096836697,
+      "rsi2": 47.84130688448075,
+      "realized_vol_20d": 0.40907067297495603,
       "core_exposure_pct": 48.9,
       "original_score": 3,
       "original_coverage": 5,
@@ -956,13 +956,9 @@
       "credit_filter_pass": false,
       "credit_status": "FAIL",
       "credit_alt_status": "FAIL",
-      "oversold": true,
-      "date": "2026-12-11",
+      "oversold": false,
+      "date": "2026-12-14",
       "history": [
-        {
-          "date": "2026-08-06",
-          "close": 29488.25
-        },
         {
           "date": "2026-08-07",
           "close": 29834.75
@@ -1318,13 +1314,17 @@
         {
           "date": "2026-12-11",
           "close": 26322.5
+        },
+        {
+          "date": "2026-12-14",
+          "close": 25987.25
         }
       ],
       "market_regime": {
-        "code": "DELEVERAGING",
-        "label": "Deleveraging / Risk-Off",
-        "action": "Prioritize capital preservation; avoid automatic dip buys.",
-        "reason": "Fragility and deleveraging warning remain elevated.",
+        "code": "UNCERTAIN",
+        "label": "Uncertain / Transitioning",
+        "action": "Wait for better data or persistent confirmation.",
+        "reason": "Conflicting stress and recovery indicators.",
         "coverage_min_pct": 100,
         "method_version": "six-regime-v1",
         "confidence": "descriptive only; not a calibrated probability"
@@ -1334,78 +1334,78 @@
   "metrics": [
     {
       "name": "VVIX",
-      "value": 106.25,
-      "date": "2026-12-11"
+      "value": 105.08999633789062,
+      "date": "2026-12-14"
     },
     {
       "name": "VVIX / EMA20",
-      "value": 1.0122855808020457,
-      "date": "2026-12-11"
+      "value": 1.001116136239085,
+      "date": "2026-12-14"
     },
     {
       "name": "IWM/SPY vs EMA20 %",
-      "value": 0.026195649318538905,
-      "date": "2026-12-11"
+      "value": 0.23354230600607373,
+      "date": "2026-12-14"
     },
     {
       "name": "XLY/XLP vs EMA20 %",
-      "value": -0.21792865682747076,
-      "date": "2026-12-11"
+      "value": 0.16160685495070215,
+      "date": "2026-12-14"
     },
     {
       "name": "VIX",
-      "value": 23.25,
-      "date": "2026-12-11"
+      "value": 24.610000610351562,
+      "date": "2026-12-14"
     },
     {
       "name": "VIX 5d change %",
-      "value": 7.291185593647076,
-      "date": "2026-12-11"
+      "value": 5.80395687096098,
+      "date": "2026-12-14"
     },
     {
       "name": "RSP/SPY (breadth proxy)",
-      "value": 0.3004579821973505,
-      "date": "2026-12-11"
+      "value": 0.3014352665289949,
+      "date": "2026-12-14"
     },
     {
       "name": "RSP/SPY vs 20d EMA %",
-      "value": 0.8930902387488171,
-      "date": "2026-12-11"
+      "value": 1.1036658807912492,
+      "date": "2026-12-14"
     },
     {
       "name": "SOXX/QQQ",
-      "value": 0.20879841152522716,
-      "date": "2026-12-11"
+      "value": 0.20474834300367362,
+      "date": "2026-12-14"
     },
     {
       "name": "SOXX/QQQ vs 20d EMA %",
-      "value": -1.0436314417655246,
-      "date": "2026-12-11"
+      "value": -2.6884785753307328,
+      "date": "2026-12-14"
     },
     {
       "name": "HYG/SHY (alternative credit proxy)",
-      "value": 0.9347906479345028,
-      "date": "2026-12-11"
+      "value": 0.9343155472734913,
+      "date": "2026-12-14"
     },
     {
       "name": "HYG/LQD",
-      "value": 0.7334040088171366,
-      "date": "2026-12-11"
+      "value": 0.7317307545588567,
+      "date": "2026-12-14"
     },
     {
       "name": "HYG/LQD vs 20d EMA %",
-      "value": -0.6546880358326623,
-      "date": "2026-12-11"
+      "value": -0.7980758044014102,
+      "date": "2026-12-14"
     },
     {
       "name": "VIX/VIX3M",
-      "value": 0.9599504813850407,
-      "date": "2026-12-11"
+      "value": 0.9820431418523218,
+      "date": "2026-12-14"
     },
     {
       "name": "IEF 5d return % (Treasury duration proxy)",
-      "value": 0.9353060400578483,
-      "date": "2026-12-11"
+      "value": 1.1652166036824285,
+      "date": "2026-12-14"
     }
   ],
   "limitations": [
@@ -1434,221 +1434,221 @@
           {
             "group": "Systematic flows",
             "name": "5d trend return",
-            "value": -3.2341,
+            "value": -3.312,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "20d trend return",
-            "value": -7.1764,
+            "value": -7.797,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "50d trend return",
-            "value": -8.4833,
+            "value": -10.1,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "100d trend return",
-            "value": -6.2531,
+            "value": -6.088,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "200d trend return",
-            "value": 2.1496,
+            "value": 1.4915,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Distance to EMA20",
-            "value": -3.1899,
+            "value": -3.8558,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Distance to EMA50",
-            "value": -5.1181,
+            "value": -5.9247,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Distance to EMA100",
-            "value": -5.7604,
+            "value": -6.6608,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Distance to EMA200",
-            "value": -4.621,
+            "value": -5.5988,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "RSI14",
-            "value": 35.9111,
+            "value": 33.322,
             "unit": "",
             "rule": "Oversold below 30; overbought above 70; not standalone entry",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "63-session drawdown",
-            "value": -10.2267,
+            "value": -11.2046,
             "unit": "%",
             "rule": "Stress at -10% or worse; watch at -5%",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Red sessions / 10",
-            "value": 4.0,
+            "value": 5.0,
             "unit": "days",
             "rule": "7+ red sessions = persistent selling",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 41.5116,
+            "value": 52.3485,
             "unit": "%",
             "rule": "60%+ distribution warning",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "RSP/SPY 5d relative return",
-            "value": -0.4653,
+            "value": -0.185,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "SOXX/SPY 5d relative return",
-            "value": 0.3429,
+            "value": 1.4392,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
             "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "IWM/SPY 5d relative return",
-            "value": -1.4661,
+            "value": -0.6078,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "XLY/XLP 5d relative return",
-            "value": -0.3065,
+            "value": 2.1369,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
-            "status": "STRESS",
+            "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "XLK/XLU 5d relative return",
-            "value": 3.0877,
+            "value": 2.0767,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
             "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Credit",
             "name": "HYG/LQD 5d relative return",
-            "value": -0.8296,
+            "value": -0.8378,
             "unit": "%",
             "rule": "ETF credit proxy; duration mismatch",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Credit",
             "name": "HYG/SHY 5d relative return",
-            "value": -0.5339,
+            "value": -0.3241,
             "unit": "%",
             "rule": "Alternative proxy; not OAS",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
@@ -1698,342 +1698,342 @@
           {
             "group": "Macro",
             "name": "2Y Treasury",
-            "value": 4.78,
+            "value": 4.74,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "2Y Treasury 5-observation change",
-            "value": -8.0,
+            "value": -5.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "5Y Treasury",
-            "value": 4.78,
+            "value": 4.73,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "5Y Treasury 5-observation change",
-            "value": -14.0,
+            "value": -12.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y Treasury",
-            "value": 4.93,
+            "value": 4.88,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y Treasury 5-observation change",
-            "value": -15.0,
+            "value": -13.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y real Treasury",
-            "value": 2.8,
+            "value": 2.79,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y real Treasury 5-observation change",
-            "value": -15.0,
+            "value": -11.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y\u20132Y curve",
-            "value": 0.15,
+            "value": 0.14,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "Calculated: 10Y minus 2Y Treasury yields",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y\u20132Y curve 5-observation change",
-            "value": -7.0,
+            "value": -8.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "Calculated: 10Y minus 2Y Treasury yields",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "^TNX yield",
-            "value": 4.883,
+            "value": 4.859,
             "unit": "%",
             "rule": "10Y / 13-week yield reference, not Fed funds expectations",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Macro",
             "name": "^TNX 5d yield change",
-            "value": -13.9,
+            "value": -14.5,
             "unit": "bp",
             "rule": "Rise >=20bp warning; falling yields require growth context",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Macro",
             "name": "^IRX yield",
-            "value": 4.245,
+            "value": 4.263,
             "unit": "%",
             "rule": "10Y / 13-week yield reference, not Fed funds expectations",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Macro",
             "name": "^IRX 5d yield change",
-            "value": 2.7,
+            "value": 3.1,
             "unit": "bp",
             "rule": "Rise >=20bp warning; falling yields require growth context",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "VIX level",
-            "value": 23.25,
+            "value": 24.61,
             "unit": "",
             "rule": "30+ acute stress; level is context, not a buy trigger",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "VVIX level",
-            "value": 106.25,
+            "value": 105.09,
             "unit": "",
             "rule": "Volatility of VIX; no direct dealer position inference",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "Realised volatility acceleration 5d/20d",
-            "value": 0.799,
+            "value": 0.7987,
             "unit": "x",
             "rule": "1.3x or higher flags accelerating risk",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "^VIX 5d change",
-            "value": 7.2912,
+            "value": 5.804,
             "unit": "%",
             "rule": "Falling fear supports stabilization; rising >=15% warns",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "^VVIX 5d change",
-            "value": 4.7417,
+            "value": -0.4547,
             "unit": "%",
             "rule": "Falling fear supports stabilization; rising >=15% warns",
-            "status": "WATCH",
+            "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "VIX/VIX3M",
-            "value": 0.96,
+            "value": 0.982,
             "unit": "x",
             "rule": "Backwardation >=1 stress",
             "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Realised volatility 10d",
-            "value": 18.3017,
+            "value": 17.892,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Realised volatility 20d",
-            "value": 27.3947,
+            "value": 27.5176,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Realised volatility 30d",
-            "value": 27.8608,
+            "value": 27.5976,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Realised volatility 60d",
-            "value": 21.2404,
+            "value": 21.3195,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Illustrative 10% vol-target exposure",
-            "value": 36.5035,
+            "value": 36.3404,
             "unit": "%",
             "rule": "Capped 100%; not actual fund positioning",
             "status": "WATCH",
             "source": "Model: underlying daily returns",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: -1%/day",
-            "value": 1.1495,
+            "value": 5.8099,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
             "source": "Scenario: 20d realised volatility",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: +0%/day",
-            "value": 2.2489,
+            "value": 8.0947,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
             "source": "Scenario: 20d realised volatility",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: +1%/day",
-            "value": 0.6123,
+            "value": 6.3175,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
             "source": "Scenario: 20d realised volatility",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Recovery validation",
             "name": "3d price return",
-            "value": -2.6544,
+            "value": -3.7512,
             "unit": "%",
             "rule": "Positive follow-through, not confirmation alone",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Recovery validation",
             "name": "Distance from prior 10d low",
-            "value": 0.2233,
+            "value": -0.8684,
             "unit": "%",
             "rule": "New closing low warns; higher low requires persistence",
-            "status": "WATCH",
+            "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Credit",
             "name": "High-yield credit proxy: HYG/SHY 20d return",
-            "value": -1.2649,
+            "value": -1.2272,
             "unit": "%",
             "rule": "Not an OAS level or change; duration and liquidity also affect prices",
             "status": "STRESS",
             "source": "Yahoo Finance HYG/SHY",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY",
             "replaces": [
               "HY OAS 20-observation change",
@@ -2043,12 +2043,12 @@
           {
             "group": "Credit",
             "name": "Investment-grade credit proxy: LQD/IEF 20d return",
-            "value": -0.863,
+            "value": -0.9421,
             "unit": "%",
             "rule": "Duration mismatch; not a measured spread",
             "status": "STRESS",
             "source": "Yahoo Finance LQD/IEF",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY",
             "replaces": [
               "IG OAS level",
@@ -2058,122 +2058,122 @@
           {
             "group": "Fundamentals",
             "name": "AI infrastructure sentiment: SOXX/QQQ",
-            "value": -7.2916,
+            "value": -6.7606,
             "unit": "%",
             "rule": "Market pricing only; not AI revenue or earnings revisions",
             "status": "STRESS",
             "source": "Yahoo Finance SOXX/QQQ",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Fundamentals",
             "name": "Growth vs value sentiment: VUG/VTV",
-            "value": -3.1752,
+            "value": -2.4871,
             "unit": "%",
             "rule": "Relative market pricing, not valuation or EPS data",
             "status": "STRESS",
             "source": "Yahoo Finance VUG/VTV",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Fundamentals",
             "name": "Cyclical earnings sentiment: XLY/XLP",
-            "value": -2.4007,
+            "value": -0.2271,
             "unit": "%",
             "rule": "Relative market pricing, not earnings revisions",
             "status": "STRESS",
             "source": "Yahoo Finance XLY/XLP",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Macro",
             "name": "Inflation-sensitive proxy: TIP/IEF",
-            "value": -1.1633,
+            "value": -1.286,
             "unit": "%",
             "rule": "TIPS vs nominal Treasury relative return; not CPI or breakeven",
             "status": "WATCH",
             "source": "Yahoo Finance TIP/IEF",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Macro",
             "name": "Oil price pressure: USO",
-            "value": -11.7752,
+            "value": -10.9974,
             "unit": "%",
             "rule": "Oil ETF return, not measured inflation",
             "status": "WATCH",
             "source": "Yahoo Finance USO",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Macro",
             "name": "Dollar / financial conditions: UUP",
-            "value": 2.5493,
+            "value": 2.7119,
             "unit": "%",
             "rule": "Dollar ETF return, not policy expectations",
             "status": "WATCH",
             "source": "Yahoo Finance UUP",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Options / liquidity",
             "name": "Tail-risk sentiment: VIX 5d change",
-            "value": 7.2912,
+            "value": 5.804,
             "unit": "%",
             "rule": "Implied volatility, not dealer gamma or flows",
             "status": "STRESS",
             "source": "Yahoo Finance ^VIX",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Options / liquidity",
             "name": "Short-dated fear: VIX9D/VIX",
-            "value": -3.7371,
+            "value": -5.8952,
             "unit": "%",
             "rule": "Relative implied volatility change; not options positioning",
             "status": "SUPPORT",
             "source": "Yahoo Finance ^VIX9D/^VIX",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Systematic flows",
             "name": "+3x ETF rebalance per $1B AUM",
-            "value": 15.2663,
+            "value": -66.866,
             "unit": "USD M",
             "rule": "Underlying-equivalent scenario per hypothetical $1B starting AUM; excludes subscriptions, redemptions and actual hedges",
-            "status": "SUPPORT",
+            "status": "STRESS",
             "source": "Model: L*(L-1)*AUM*index return",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "+2x ETF rebalance per $1B AUM",
-            "value": 5.0888,
+            "value": -22.2887,
             "unit": "USD M",
             "rule": "Underlying-equivalent scenario per hypothetical $1B starting AUM; excludes subscriptions, redemptions and actual hedges",
-            "status": "SUPPORT",
+            "status": "STRESS",
             "source": "Model: L*(L-1)*AUM*index return",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "-3x ETF rebalance per $1B AUM",
-            "value": 30.5327,
+            "value": -133.732,
             "unit": "USD M",
             "rule": "Underlying-equivalent scenario per hypothetical $1B starting AUM; excludes subscriptions, redemptions and actual hedges",
-            "status": "SUPPORT",
+            "status": "STRESS",
             "source": "Model: L*(L-1)*AUM*index return",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           }
         ],
@@ -2186,221 +2186,221 @@
           {
             "group": "Systematic flows",
             "name": "5d trend return",
-            "value": -2.284,
+            "value": -1.9007,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "20d trend return",
-            "value": -7.2645,
+            "value": -7.3034,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "50d trend return",
-            "value": -14.4276,
+            "value": -16.3368,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "100d trend return",
-            "value": -9.7965,
+            "value": -9.2014,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "200d trend return",
-            "value": 4.95,
+            "value": 3.9293,
             "unit": "%",
             "rule": "Positive trend supportive; negative trend may pressure trend followers",
             "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Distance to EMA20",
-            "value": -2.5438,
+            "value": -3.437,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Distance to EMA50",
-            "value": -5.7169,
+            "value": -6.6645,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Distance to EMA100",
-            "value": -7.3923,
+            "value": -8.4138,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Distance to EMA200",
-            "value": -6.4995,
+            "value": -7.5875,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "RSI14",
-            "value": 42.416,
+            "value": 40.2354,
             "unit": "",
             "rule": "Oversold below 30; overbought above 70; not standalone entry",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "63-session drawdown",
-            "value": -16.392,
+            "value": -17.4569,
             "unit": "%",
             "rule": "Stress at -10% or worse; watch at -5%",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Red sessions / 10",
-            "value": 4.0,
+            "value": 5.0,
             "unit": "days",
             "rule": "7+ red sessions = persistent selling",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 41.1526,
+            "value": 51.4601,
             "unit": "%",
             "rule": "60%+ distribution warning",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "QQQE/QQQ 5d relative return",
-            "value": -0.2226,
+            "value": -0.3795,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "SOXX/QQQ 5d relative return",
-            "value": -0.6979,
+            "value": 0.0233,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
-            "status": "STRESS",
+            "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "IWM/SPY 5d relative return",
-            "value": -1.4661,
+            "value": -0.6078,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "XLY/XLP 5d relative return",
-            "value": -0.3065,
+            "value": 2.1369,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
-            "status": "STRESS",
+            "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Breadth",
             "name": "XLK/XLU 5d relative return",
-            "value": 3.0877,
+            "value": 2.0767,
             "unit": "%",
             "rule": "Positive relative strength supports participation / leadership",
             "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Credit",
             "name": "HYG/LQD 5d relative return",
-            "value": -0.8296,
+            "value": -0.8378,
             "unit": "%",
             "rule": "ETF credit proxy; duration mismatch",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Credit",
             "name": "HYG/SHY 5d relative return",
-            "value": -0.5339,
+            "value": -0.3241,
             "unit": "%",
             "rule": "Alternative proxy; not OAS",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
@@ -2450,342 +2450,342 @@
           {
             "group": "Macro",
             "name": "2Y Treasury",
-            "value": 4.78,
+            "value": 4.74,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "2Y Treasury 5-observation change",
-            "value": -8.0,
+            "value": -5.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "5Y Treasury",
-            "value": 4.78,
+            "value": 4.73,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "5Y Treasury 5-observation change",
-            "value": -14.0,
+            "value": -12.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y Treasury",
-            "value": 4.93,
+            "value": 4.88,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y Treasury 5-observation change",
-            "value": -15.0,
+            "value": -13.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y real Treasury",
-            "value": 2.8,
+            "value": 2.79,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y real Treasury 5-observation change",
-            "value": -15.0,
+            "value": -11.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y\u20132Y curve",
-            "value": 0.15,
+            "value": 0.14,
             "unit": "%",
             "rule": "Lagged direct observation; not a forecast",
             "status": "WATCH",
             "source": "Calculated: 10Y minus 2Y Treasury yields",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "10Y\u20132Y curve 5-observation change",
-            "value": -7.0,
+            "value": -8.0,
             "unit": "bp",
             "rule": "Rise >=20bp warns for yields; curve change needs growth context",
             "status": "WATCH",
             "source": "Calculated: 10Y minus 2Y Treasury yields",
-            "as_of": "2026-12-10",
+            "as_of": "2026-12-11",
             "data_kind": "DIRECT"
           },
           {
             "group": "Macro",
             "name": "^TNX yield",
-            "value": 4.883,
+            "value": 4.859,
             "unit": "%",
             "rule": "10Y / 13-week yield reference, not Fed funds expectations",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Macro",
             "name": "^TNX 5d yield change",
-            "value": -13.9,
+            "value": -14.5,
             "unit": "bp",
             "rule": "Rise >=20bp warning; falling yields require growth context",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Macro",
             "name": "^IRX yield",
-            "value": 4.245,
+            "value": 4.263,
             "unit": "%",
             "rule": "10Y / 13-week yield reference, not Fed funds expectations",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Macro",
             "name": "^IRX 5d yield change",
-            "value": 2.7,
+            "value": 3.1,
             "unit": "bp",
             "rule": "Rise >=20bp warning; falling yields require growth context",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "VIX level",
-            "value": 23.25,
+            "value": 24.61,
             "unit": "",
             "rule": "30+ acute stress; level is context, not a buy trigger",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "VVIX level",
-            "value": 106.25,
+            "value": 105.09,
             "unit": "",
             "rule": "Volatility of VIX; no direct dealer position inference",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "Realised volatility acceleration 5d/20d",
-            "value": 0.7448,
+            "value": 0.7236,
             "unit": "x",
             "rule": "1.3x or higher flags accelerating risk",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "^VIX 5d change",
-            "value": 7.2912,
+            "value": 5.804,
             "unit": "%",
             "rule": "Falling fear supports stabilization; rising >=15% warns",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "^VVIX 5d change",
-            "value": 4.7417,
+            "value": -0.4547,
             "unit": "%",
             "rule": "Falling fear supports stabilization; rising >=15% warns",
-            "status": "WATCH",
+            "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Volatility",
             "name": "VIX/VIX3M",
-            "value": 0.96,
+            "value": 0.982,
             "unit": "x",
             "rule": "Backwardation >=1 stress",
             "status": "SUPPORT",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Realised volatility 10d",
-            "value": 27.8965,
+            "value": 27.206,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Realised volatility 20d",
-            "value": 40.8949,
+            "value": 40.9071,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Realised volatility 30d",
-            "value": 41.642,
+            "value": 40.6838,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Realised volatility 60d",
-            "value": 32.7487,
+            "value": 32.7901,
             "unit": "% annualised",
             "rule": "Vol-target funds react to realised rather than only implied volatility",
             "status": "WATCH",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Systematic flows",
             "name": "Illustrative 10% vol-target exposure",
-            "value": 24.4529,
+            "value": 24.4457,
             "unit": "%",
             "rule": "Capped 100%; not actual fund positioning",
             "status": "WATCH",
             "source": "Model: underlying daily returns",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: -1%/day",
-            "value": 0.8376,
+            "value": 4.4606,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
             "source": "Scenario: 20d realised volatility",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: +0%/day",
-            "value": 1.2227,
+            "value": 5.4092,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
             "source": "Scenario: 20d realised volatility",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "5d vol roll-off: +1%/day",
-            "value": 0.7862,
+            "value": 5.0869,
             "unit": "pp",
             "rule": "Change in illustrative allocation; not flow dollars",
             "status": "SUPPORT",
             "source": "Scenario: 20d realised volatility",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Recovery validation",
             "name": "3d price return",
-            "value": -1.4618,
+            "value": -3.3365,
             "unit": "%",
             "rule": "Positive follow-through, not confirmation alone",
             "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Recovery validation",
             "name": "Distance from prior 10d low",
-            "value": 1.182,
+            "value": -0.1067,
             "unit": "%",
             "rule": "New closing low warns; higher low requires persistence",
-            "status": "WATCH",
+            "status": "STRESS",
             "source": "Yahoo Finance (proxy)",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MARKET"
           },
           {
             "group": "Credit",
             "name": "High-yield credit proxy: HYG/SHY 20d return",
-            "value": -1.2649,
+            "value": -1.2272,
             "unit": "%",
             "rule": "Not an OAS level or change; duration and liquidity also affect prices",
             "status": "STRESS",
             "source": "Yahoo Finance HYG/SHY",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY",
             "replaces": [
               "HY OAS 20-observation change",
@@ -2795,12 +2795,12 @@
           {
             "group": "Credit",
             "name": "Investment-grade credit proxy: LQD/IEF 20d return",
-            "value": -0.863,
+            "value": -0.9421,
             "unit": "%",
             "rule": "Duration mismatch; not a measured spread",
             "status": "STRESS",
             "source": "Yahoo Finance LQD/IEF",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY",
             "replaces": [
               "IG OAS level",
@@ -2810,122 +2810,122 @@
           {
             "group": "Fundamentals",
             "name": "AI infrastructure sentiment: SOXX/QQQ",
-            "value": -7.2916,
+            "value": -6.7606,
             "unit": "%",
             "rule": "Market pricing only; not AI revenue or earnings revisions",
             "status": "STRESS",
             "source": "Yahoo Finance SOXX/QQQ",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Fundamentals",
             "name": "Growth vs value sentiment: VUG/VTV",
-            "value": -3.1752,
+            "value": -2.4871,
             "unit": "%",
             "rule": "Relative market pricing, not valuation or EPS data",
             "status": "STRESS",
             "source": "Yahoo Finance VUG/VTV",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Fundamentals",
             "name": "Cyclical earnings sentiment: XLY/XLP",
-            "value": -2.4007,
+            "value": -0.2271,
             "unit": "%",
             "rule": "Relative market pricing, not earnings revisions",
             "status": "STRESS",
             "source": "Yahoo Finance XLY/XLP",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Macro",
             "name": "Inflation-sensitive proxy: TIP/IEF",
-            "value": -1.1633,
+            "value": -1.286,
             "unit": "%",
             "rule": "TIPS vs nominal Treasury relative return; not CPI or breakeven",
             "status": "WATCH",
             "source": "Yahoo Finance TIP/IEF",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Macro",
             "name": "Oil price pressure: USO",
-            "value": -11.7752,
+            "value": -10.9974,
             "unit": "%",
             "rule": "Oil ETF return, not measured inflation",
             "status": "WATCH",
             "source": "Yahoo Finance USO",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Macro",
             "name": "Dollar / financial conditions: UUP",
-            "value": 2.5493,
+            "value": 2.7119,
             "unit": "%",
             "rule": "Dollar ETF return, not policy expectations",
             "status": "WATCH",
             "source": "Yahoo Finance UUP",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Options / liquidity",
             "name": "Tail-risk sentiment: VIX 5d change",
-            "value": 7.2912,
+            "value": 5.804,
             "unit": "%",
             "rule": "Implied volatility, not dealer gamma or flows",
             "status": "STRESS",
             "source": "Yahoo Finance ^VIX",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Options / liquidity",
             "name": "Short-dated fear: VIX9D/VIX",
-            "value": -3.7371,
+            "value": -5.8952,
             "unit": "%",
             "rule": "Relative implied volatility change; not options positioning",
             "status": "SUPPORT",
             "source": "Yahoo Finance ^VIX9D/^VIX",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "PROXY"
           },
           {
             "group": "Systematic flows",
             "name": "+3x ETF rebalance per $1B AUM",
-            "value": 75.5931,
+            "value": -82.1458,
             "unit": "USD M",
             "rule": "Underlying-equivalent scenario per hypothetical $1B starting AUM; excludes subscriptions, redemptions and actual hedges",
-            "status": "SUPPORT",
+            "status": "STRESS",
             "source": "Model: L*(L-1)*AUM*index return",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "+2x ETF rebalance per $1B AUM",
-            "value": 25.1977,
+            "value": -27.3819,
             "unit": "USD M",
             "rule": "Underlying-equivalent scenario per hypothetical $1B starting AUM; excludes subscriptions, redemptions and actual hedges",
-            "status": "SUPPORT",
+            "status": "STRESS",
             "source": "Model: L*(L-1)*AUM*index return",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           },
           {
             "group": "Systematic flows",
             "name": "-3x ETF rebalance per $1B AUM",
-            "value": 151.1862,
+            "value": -164.2915,
             "unit": "USD M",
             "rule": "Underlying-equivalent scenario per hypothetical $1B starting AUM; excludes subscriptions, redemptions and actual hedges",
-            "status": "SUPPORT",
+            "status": "STRESS",
             "source": "Model: L*(L-1)*AUM*index return",
-            "as_of": "2026-12-11",
+            "as_of": "2026-12-14",
             "data_kind": "MODEL"
           }
         ],
