@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-17T02:41:18.486252+00:00",
+  "generated_at_utc": "2026-12-18T01:39:39.720955+00:00",
   "method": "Ten-year nearby futures prices and adjusted ETF context; score at close t, hypothetical entry open t+1, exit open t+1+H; historical overlapping observations; NOT calibrated future probabilities or a tradable backtest.",
   "regime_definitions": {
     "Early rebound": "Fragility >=60, Recovery >=50, Recovery 5-day change >0",

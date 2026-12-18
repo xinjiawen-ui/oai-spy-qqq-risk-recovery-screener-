@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T02:40:44.477343+00:00",
+  "generated_at_utc": "2026-12-18T01:39:06.166115+00:00",
   "source": "Yahoo Finance nearby futures (ES=F and NQ=F), daily vendor closes",
   "assets": {
     "ES1": {
@@ -168,19 +168,19 @@
         "Risk-on participation": false
       },
       "stress_diagnostics": {
-        "volatility_acceleration": 0.8814418228873998,
-        "vvix_vs_ema20": 0.9553206396043137,
+        "volatility_acceleration": 0.8814418228873997,
+        "vvix_vs_ema20": 0.9553206396052185,
         "down_volume_share": 0.5205749666433367,
         "negative_days_10": 5.0,
         "drawdown_63d_pct": -11.452247904495804,
         "participation": {
-          "Small caps vs SPY": -0.10584663731842969,
-          "Discretionary vs staples": -0.1462531076399931,
-          "Tech vs utilities": 0.3179032946137639
+          "Small caps vs SPY": -0.10584663732955413,
+          "Discretionary vs staples": -0.14625310767093502,
+          "Tech vs utilities": 0.31790329460863465
         }
       },
       "close": 6972.25,
-      "rsi14": 35.18670089041122,
+      "rsi14": 35.18670061826083,
       "rsi2": 44.126506024096386,
       "realized_vol_20d": 0.2748755391147756,
       "core_exposure_pct": 54.6,
@@ -833,18 +833,18 @@
       },
       "stress_diagnostics": {
         "volatility_acceleration": 0.8041843789591181,
-        "vvix_vs_ema20": 0.9553206396043137,
+        "vvix_vs_ema20": 0.9553206396052185,
         "down_volume_share": 0.5078598505364605,
         "negative_days_10": 5.0,
         "drawdown_63d_pct": -16.625507214153558,
         "participation": {
-          "Small caps vs SPY": -0.10584663731842969,
-          "Discretionary vs staples": -0.1462531076399931,
-          "Tech vs utilities": 0.3179032946137639
+          "Small caps vs SPY": -0.10584663732955413,
+          "Discretionary vs staples": -0.14625310767093502,
+          "Tech vs utilities": 0.31790329460863465
         }
       },
       "close": 26249.0,
-      "rsi14": 43.54379470050264,
+      "rsi14": 43.54379439297322,
       "rsi2": 67.70375380453163,
       "realized_vol_20d": 0.4074039311524549,
       "core_exposure_pct": 49.1,
@@ -1339,17 +1339,17 @@
     },
     {
       "name": "VVIX / EMA20",
-      "value": 0.9553206396043137,
+      "value": 0.9553206396052185,
       "date": "2026-12-16"
     },
     {
       "name": "IWM/SPY vs EMA20 %",
-      "value": -0.10584663731842969,
+      "value": -0.10584663732955413,
       "date": "2026-12-16"
     },
     {
       "name": "XLY/XLP vs EMA20 %",
-      "value": -0.1462531076399931,
+      "value": -0.14625310767093502,
       "date": "2026-12-16"
     },
     {
@@ -1369,7 +1369,7 @@
     },
     {
       "name": "RSP/SPY vs 20d EMA %",
-      "value": 0.5222319772260064,
+      "value": 0.5222319772342665,
       "date": "2026-12-16"
     },
     {
@@ -1379,7 +1379,7 @@
     },
     {
       "name": "SOXX/QQQ vs 20d EMA %",
-      "value": 1.9704688231288126,
+      "value": 1.9704688221160893,
       "date": "2026-12-16"
     },
     {
@@ -1394,7 +1394,7 @@
     },
     {
       "name": "HYG/LQD vs 20d EMA %",
-      "value": -0.3652262482628621,
+      "value": -0.36522619819500113,
       "date": "2026-12-16"
     },
     {
@@ -1511,7 +1511,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA100",
-            "value": -6.6422,
+            "value": -6.6465,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -1522,7 +1522,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA200",
-            "value": -5.6437,
+            "value": -5.6979,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -2252,7 +2252,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA50",
-            "value": -5.2431,
+            "value": -5.2432,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -2263,7 +2263,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA100",
-            "value": -7.1777,
+            "value": -7.1856,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -2274,7 +2274,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA200",
-            "value": -6.402,
+            "value": -6.5004,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
