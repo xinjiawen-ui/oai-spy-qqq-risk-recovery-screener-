@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T03:26:49.707760+00:00",
+  "generated_at_utc": "2026-12-23T02:45:11.106418+00:00",
   "source": "Yahoo Finance nearby futures (ES=F and NQ=F), daily vendor closes",
   "assets": {
     "ES1": {
@@ -169,18 +169,18 @@
       },
       "stress_diagnostics": {
         "volatility_acceleration": 1.0745658892331007,
-        "vvix_vs_ema20": 0.8689342489392028,
-        "down_volume_share": 0.3317771726674776,
+        "vvix_vs_ema20": 0.8689342489388301,
+        "down_volume_share": 0.3425640698531402,
         "negative_days_10": 3.0,
         "drawdown_63d_pct": -5.832486664973335,
         "participation": {
-          "Small caps vs SPY": -1.5314731828514616,
-          "Discretionary vs staples": 2.7007011282452087,
-          "Tech vs utilities": 3.8019579037986695
+          "Small caps vs SPY": -1.5314731809884186,
+          "Discretionary vs staples": 2.700701128250338,
+          "Tech vs utilities": 3.801957902828801
         }
       },
       "close": 7414.75,
-      "rsi14": 56.040496163269694,
+      "rsi14": 56.04049612004253,
       "rsi2": 100.0,
       "realized_vol_20d": 0.274318400945132,
       "core_exposure_pct": 54.7,
@@ -248,7 +248,7 @@
           "coverage": 10
         }
       ],
-      "recovery_score": 75,
+      "recovery_score": 70,
       "recovery_coverage": 100,
       "recovery_breakdown": [
         {
@@ -272,7 +272,7 @@
         {
           "name": "Price / volume reversal",
           "weight": 15,
-          "score": 15,
+          "score": 10,
           "coverage": 15
         },
         {
@@ -833,18 +833,18 @@
       },
       "stress_diagnostics": {
         "volatility_acceleration": 0.8923223353397197,
-        "vvix_vs_ema20": 0.8689342489392028,
-        "down_volume_share": 0.4319342784395648,
+        "vvix_vs_ema20": 0.8689342489388301,
+        "down_volume_share": 0.44652171438552285,
         "negative_days_10": 4.0,
         "drawdown_63d_pct": -10.500027792556354,
         "participation": {
-          "Small caps vs SPY": -1.5314731828514616,
-          "Discretionary vs staples": 2.7007011282452087,
-          "Tech vs utilities": 3.8019579037986695
+          "Small caps vs SPY": -1.5314731809884186,
+          "Discretionary vs staples": 2.700701128250338,
+          "Tech vs utilities": 3.801957902828801
         }
       },
       "close": 28177.5,
-      "rsi14": 58.116261640013924,
+      "rsi14": 58.116261597313596,
       "rsi2": 98.16638466949297,
       "realized_vol_20d": 0.3821951535215436,
       "core_exposure_pct": 52.3,
@@ -912,7 +912,7 @@
           "coverage": 10
         }
       ],
-      "recovery_score": 75,
+      "recovery_score": 70,
       "recovery_coverage": 100,
       "recovery_breakdown": [
         {
@@ -936,7 +936,7 @@
         {
           "name": "Price / volume reversal",
           "weight": 15,
-          "score": 15,
+          "score": 10,
           "coverage": 15
         },
         {
@@ -1339,17 +1339,17 @@
     },
     {
       "name": "VVIX / EMA20",
-      "value": 0.8689342489392028,
+      "value": 0.8689342489388301,
       "date": "2026-12-21"
     },
     {
       "name": "IWM/SPY vs EMA20 %",
-      "value": -1.5314731828514616,
+      "value": -1.5314731809884186,
       "date": "2026-12-21"
     },
     {
       "name": "XLY/XLP vs EMA20 %",
-      "value": 2.7007011282452087,
+      "value": 2.700701128250338,
       "date": "2026-12-21"
     },
     {
@@ -1369,7 +1369,7 @@
     },
     {
       "name": "RSP/SPY vs 20d EMA %",
-      "value": -1.272539401817785,
+      "value": -1.2725394003944346,
       "date": "2026-12-21"
     },
     {
@@ -1379,7 +1379,7 @@
     },
     {
       "name": "SOXX/QQQ vs 20d EMA %",
-      "value": 2.2015424051946786,
+      "value": 2.20154240454824,
       "date": "2026-12-21"
     },
     {
@@ -1394,7 +1394,7 @@
     },
     {
       "name": "HYG/LQD vs 20d EMA %",
-      "value": 0.44160599824303315,
+      "value": 0.4416063170940232,
       "date": "2026-12-21"
     },
     {
@@ -1500,7 +1500,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA50",
-            "value": 0.4589,
+            "value": 0.4588,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "SUPPORT",
@@ -1511,7 +1511,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA100",
-            "value": -0.5864,
+            "value": -0.5891,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -1522,7 +1522,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA200",
-            "value": 0.167,
+            "value": 0.1328,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "SUPPORT",
@@ -1566,7 +1566,7 @@
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 33.1777,
+            "value": 34.2564,
             "unit": "%",
             "rule": "60%+ distribution warning",
             "status": "WATCH",
@@ -2043,7 +2043,7 @@
           {
             "group": "Credit",
             "name": "Investment-grade credit proxy: LQD/IEF 20d return",
-            "value": 0.4925,
+            "value": 0.4926,
             "unit": "%",
             "rule": "Duration mismatch; not a measured spread",
             "status": "SUPPORT",
@@ -2252,7 +2252,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA50",
-            "value": 1.7377,
+            "value": 1.7376,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "SUPPORT",
@@ -2263,7 +2263,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA100",
-            "value": -0.2523,
+            "value": -0.2552,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "STRESS",
@@ -2274,7 +2274,7 @@
           {
             "group": "Trend",
             "name": "Distance to EMA200",
-            "value": 0.2216,
+            "value": 0.1865,
             "unit": "%",
             "rule": "Above EMA supportive; below EMA stress",
             "status": "SUPPORT",
@@ -2318,7 +2318,7 @@
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 43.1934,
+            "value": 44.6522,
             "unit": "%",
             "rule": "60%+ distribution warning",
             "status": "WATCH",
@@ -2795,7 +2795,7 @@
           {
             "group": "Credit",
             "name": "Investment-grade credit proxy: LQD/IEF 20d return",
-            "value": 0.4925,
+            "value": 0.4926,
             "unit": "%",
             "rule": "Duration mismatch; not a measured spread",
             "status": "SUPPORT",
