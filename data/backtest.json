@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T02:53:08.239209+00:00",
+  "generated_at_utc": "2026-12-25T02:43:29.423335+00:00",
   "method": "10-year rolling-history walk-forward; train first 60%, select on training, evaluate final 40%; next-open entry/exit, non-overlap, 5bps/side; no leverage; cash 0%; no benchmark risk-free subtraction.",
   "results": {
     "ES1": [
@@ -8,19 +8,19 @@
         "fragility_min": 40,
         "recovery_min": 20,
         "train": {
-          "sharpe": 0.6469232067206415,
-          "annualized_return_pct": 9.686612091118029,
+          "sharpe": 0.6467077460642017,
+          "annualized_return_pct": 9.679864920300286,
           "max_drawdown_pct": -17.228442858959824,
           "trades": 172,
           "win_rate_pct": 62.7906976744186,
-          "exposure_pct": 57.19041278295606
+          "exposure_pct": 57.152361942781106
         },
         "test": {
-          "sharpe": 0.5129830635762661,
-          "annualized_return_pct": 6.2673876196273515,
-          "max_drawdown_pct": -18.31261259632052,
+          "sharpe": 0.5583838854765218,
+          "annualized_return_pct": 6.930195558265484,
+          "max_drawdown_pct": -18.312612596320534,
           "trades": 123,
-          "win_rate_pct": 55.28455284552846,
+          "win_rate_pct": 56.09756097560976,
           "exposure_pct": 61.377245508982035
         },
         "status": "out-of-sample estimate"
@@ -30,19 +30,19 @@
         "fragility_min": 20,
         "recovery_min": 40,
         "train": {
-          "sharpe": 0.7207725795315791,
-          "annualized_return_pct": 10.843449774439406,
+          "sharpe": 0.7205324268758123,
+          "annualized_return_pct": 10.835857762768386,
           "max_drawdown_pct": -26.754336035870942,
           "trades": 126,
           "win_rate_pct": 65.07936507936508,
-          "exposure_pct": 83.62183754993342
+          "exposure_pct": 83.56620093147039
         },
         "test": {
-          "sharpe": 0.8883861531510198,
-          "annualized_return_pct": 12.865301498568504,
-          "max_drawdown_pct": -19.87862753904224,
+          "sharpe": 0.914828040613382,
+          "annualized_return_pct": 13.304701151483677,
+          "max_drawdown_pct": -19.87862753904225,
           "trades": 94,
-          "win_rate_pct": 56.38297872340425,
+          "win_rate_pct": 57.446808510638306,
           "exposure_pct": 93.51297405189621
         },
         "status": "out-of-sample estimate"
@@ -52,12 +52,12 @@
         "fragility_min": 60,
         "recovery_min": 20,
         "train": {
-          "sharpe": 0.8547288547244022,
-          "annualized_return_pct": 11.858145284287946,
+          "sharpe": 0.8544438312547853,
+          "annualized_return_pct": 11.84980562732212,
           "max_drawdown_pct": -19.550625220833062,
           "trades": 27,
           "win_rate_pct": 81.48148148148148,
-          "exposure_pct": 35.885486018641814
+          "exposure_pct": 35.86161011310712
         },
         "test": {
           "sharpe": 0.6250787542448791,
@@ -76,19 +76,19 @@
         "fragility_min": 40,
         "recovery_min": 20,
         "train": {
-          "sharpe": 0.6477102233353023,
-          "annualized_return_pct": 11.709696590319174,
+          "sharpe": 0.6474944996879748,
+          "annualized_return_pct": 11.701466696419294,
           "max_drawdown_pct": -26.032460879621087,
           "trades": 180,
           "win_rate_pct": 60.55555555555555,
-          "exposure_pct": 59.92010652463382
+          "exposure_pct": 59.88023952095808
         },
         "test": {
-          "sharpe": 0.5137290764849657,
-          "annualized_return_pct": 7.752252144695881,
-          "max_drawdown_pct": -26.541875182019005,
+          "sharpe": 0.5798875770584784,
+          "annualized_return_pct": 9.004726768098692,
+          "max_drawdown_pct": -26.541875182019016,
           "trades": 119,
-          "win_rate_pct": 60.50420168067227,
+          "win_rate_pct": 62.18487394957983,
           "exposure_pct": 59.3812375249501
         },
         "status": "out-of-sample estimate"
@@ -98,19 +98,19 @@
         "fragility_min": 0,
         "recovery_min": 40,
         "train": {
-          "sharpe": 0.7296940938132852,
-          "annualized_return_pct": 14.100040344891408,
+          "sharpe": 0.7294509561481994,
+          "annualized_return_pct": 14.0900272019437,
           "max_drawdown_pct": -41.51623188437411,
           "trades": 136,
           "win_rate_pct": 61.029411764705884,
-          "exposure_pct": 90.47936085219706
+          "exposure_pct": 90.41916167664671
         },
         "test": {
-          "sharpe": 0.8437046032938733,
-          "annualized_return_pct": 16.546881670438097,
-          "max_drawdown_pct": -25.758111944690565,
+          "sharpe": 0.8492423353354299,
+          "annualized_return_pct": 16.725569409163143,
+          "max_drawdown_pct": -26.993701786757796,
           "trades": 96,
-          "win_rate_pct": 62.5,
+          "win_rate_pct": 60.416666666666664,
           "exposure_pct": 95.70858283433134
         },
         "status": "out-of-sample estimate"
@@ -120,12 +120,12 @@
         "fragility_min": 0,
         "recovery_min": 80,
         "train": {
-          "sharpe": 0.9154723054756398,
-          "annualized_return_pct": 14.085930732163332,
+          "sharpe": 0.9151668961045917,
+          "annualized_return_pct": 14.075928213670386,
           "max_drawdown_pct": -30.375616620922543,
           "trades": 43,
           "win_rate_pct": 74.4186046511628,
-          "exposure_pct": 57.19041278295606
+          "exposure_pct": 57.152361942781106
         },
         "test": {
           "sharpe": 0.8141724353632329,
