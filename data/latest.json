@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T02:42:58.459056+00:00",
+  "generated_at_utc": "2026-12-26T02:31:23.823176+00:00",
   "source": "Yahoo Finance nearby futures (ES=F and NQ=F), daily vendor closes",
   "assets": {
     "ES1": {
@@ -170,13 +170,13 @@
       "stress_diagnostics": {
         "volatility_acceleration": 0.8412854593102298,
         "vvix_vs_ema20": 0.8254700228525982,
-        "down_volume_share": 0.33649776085416455,
+        "down_volume_share": 0.32425045886231096,
         "negative_days_10": 3.0,
         "drawdown_63d_pct": -4.822834645669294,
         "participation": {
-          "Small caps vs SPY": -1.952077979415212,
-          "Discretionary vs staples": 1.3801639397280407,
-          "Tech vs utilities": 0.8527142593733883
+          "Small caps vs SPY": -1.9520779794160448,
+          "Discretionary vs staples": 1.380163939720136,
+          "Tech vs utilities": 0.8527142593693249
         }
       },
       "close": 7494.25,
@@ -834,13 +834,13 @@
       "stress_diagnostics": {
         "volatility_acceleration": 0.8295579283980414,
         "vvix_vs_ema20": 0.8254700228525982,
-        "down_volume_share": 0.4756997246561613,
+        "down_volume_share": 0.4528818889967401,
         "negative_days_10": 4.0,
         "drawdown_63d_pct": -10.198280037797879,
         "participation": {
-          "Small caps vs SPY": -1.952077979415212,
-          "Discretionary vs staples": 1.3801639397280407,
-          "Tech vs utilities": 0.8527142593733883
+          "Small caps vs SPY": -1.9520779794160448,
+          "Discretionary vs staples": 1.380163939720136,
+          "Tech vs utilities": 0.8527142593693249
         }
       },
       "close": 28272.5,
@@ -1344,12 +1344,12 @@
     },
     {
       "name": "IWM/SPY vs EMA20 %",
-      "value": -1.952077979415212,
+      "value": -1.9520779794160448,
       "date": "2026-12-24"
     },
     {
       "name": "XLY/XLP vs EMA20 %",
-      "value": 1.3801639397280407,
+      "value": 1.380163939720136,
       "date": "2026-12-24"
     },
     {
@@ -1369,7 +1369,7 @@
     },
     {
       "name": "RSP/SPY vs 20d EMA %",
-      "value": -0.778426582797398,
+      "value": -0.7784265827949999,
       "date": "2026-12-24"
     },
     {
@@ -1379,7 +1379,7 @@
     },
     {
       "name": "SOXX/QQQ vs 20d EMA %",
-      "value": -1.8325534380367547,
+      "value": -1.83255343803721,
       "date": "2026-12-24"
     },
     {
@@ -1394,7 +1394,7 @@
     },
     {
       "name": "HYG/LQD vs 20d EMA %",
-      "value": 0.5158560627045672,
+      "value": 0.5158563431650443,
       "date": "2026-12-24"
     },
     {
@@ -1566,7 +1566,7 @@
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 33.6498,
+            "value": 32.425,
             "unit": "%",
             "rule": "60%+ distribution warning",
             "status": "WATCH",
@@ -2318,7 +2318,7 @@
           {
             "group": "Trend",
             "name": "Down-day volume share / 10",
-            "value": 47.57,
+            "value": 45.2882,
             "unit": "%",
             "rule": "60%+ distribution warning",
             "status": "WATCH",

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T02:43:30.347661+00:00",
+  "generated_at_utc": "2026-12-26T02:31:55.881361+00:00",
   "method": "60% chronological training, 40% untouched test; next-open entry; 5bps/side; nonoverlapping holds; cash zero return; daily Sharpe with zero risk-free assumption; no claim of full walk-forward validation.",
   "results": {
     "ES1": {
